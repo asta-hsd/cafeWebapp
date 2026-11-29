@@ -10,21 +10,36 @@
 <script>
 let maxPickup = 180, offset = 0
 
+const MAX_LINES = 5 // mehr Zeilen passen nicht ordentlich in eine Kachel -> "+ n weitere"
+
+// Kachel: Kopf (Name, Fortschritt) + je Artikel eine Zeile (Status, Text, ToGo-Icon)
 function card(o, ready) {
-	const items = o.items.map(it => {
-		const s = el('span', '', it.label + ' ')
-		if (it.done) s.insertAdjacentHTML('beforeend', CHECK)
-		return s
+	const done = o.items.filter(i => i.done).length
+	const rows = o.items.slice(0, MAX_LINES).map(it => {
+		const li = el('li', it.done && !ready ? 'done' : '')
+		if (!ready) {
+			const dot = el('span', 'dot')
+			if (it.done) dot.insertAdjacentHTML('beforeend', CHECK)
+			li.append(dot)
+		}
+		li.append(el('span', 'lbl', it.label))
+		if (it.togo) { const t = el('span', 'togo'); t.insertAdjacentHTML('beforeend', TOGO); li.append(t) }
+		return li
 	})
-	const c = el('div', 'card' + (ready ? ' ready' : ''), el('p', '', o.name), ...items.flatMap(s => [s, el('br')]))
+	if (o.items.length > MAX_LINES) rows.push(el('li', 'more', `+ ${o.items.length - MAX_LINES} weitere`))
+	const top = el('div', 'top', el('p', 'name', o.name))
+	if (!ready && o.items.length > 1) top.append(el('span', 'count', `${done}/${o.items.length}`))
+	const c = el('div', 'card' + (ready ? ' ready' : ''), top, el('ul', '', ...rows))
 	if (ready) { c.dataset.readyAt = o.readyAt; c.onclick = () => api('pickup', { id: o.id }) }
 	return c
 }
 
+const fill = (box, cards, text) => box.replaceChildren(...(cards.length ? cards : [el('p', 'empty', text)]))
+
 connect(s => {
 	maxPickup = s.maxPickup; offset = s.offset
-	prep.replaceChildren(...s.orders.filter(o => !o.readyAt).map(o => card(o, false)))
-	ready.replaceChildren(...s.orders.filter(o => o.readyAt).sort((a, b) => a.readyAt - b.readyAt).map(o => card(o, true)))
+	fill(prep, s.orders.filter(o => !o.readyAt).sort((a, b) => a.createdAt - b.createdAt).map(o => card(o, false)), 'Aktuell nichts in Zubereitung')
+	fill(ready, s.orders.filter(o => o.readyAt).sort((a, b) => a.readyAt - b.readyAt).map(o => card(o, true)), 'Noch nichts zur Abholung')
 	tick()
 }, () => new Audio('/sound' + (1 + Math.floor(Math.random() * 2)) + '.mp3').play().catch(() => {}))
 

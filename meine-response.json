@@ -1,0 +1,2079 @@
+{
+    "items": [
+        {
+            "id": "6348cf14-035f-43bb-af48-361568710ad1",
+            "currency": {
+                "code": "EUR",
+                "scale": 2
+            },
+            "items": [
+                {
+                    "id": "line-0",
+                    "type": "CATALOG",
+                    "name": "Cappuccino Hafermilch",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 200,
+                        "total_net_amount": 252,
+                        "total_gross_amount": 300,
+                        "taxes": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 252,
+                                "gross_amount": 300,
+                                "tax_amount": 48,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "total_net_amount_final": 252,
+                        "total_gross_amount_final": 300,
+                        "taxes_final": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 252,
+                                "gross_amount": 300,
+                                "tax_amount": 48,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": "IN_HOUSE",
+                    "note": null,
+                    "categories": [
+                        {
+                            "id": "2ce288b4-24f2-4366-8ae1-027e465619a5",
+                            "name": "Freiraum Café"
+                        }
+                    ],
+                    "modifiers": [
+                        {
+                            "unit_amount": 100,
+                            "total_net_amount": 84,
+                            "total_gross_amount": 100,
+                            "taxes": [
+                                {
+                                    "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                    "net_amount": 84,
+                                    "gross_amount": 100,
+                                    "tax_amount": 16,
+                                    "name": "MwSt.",
+                                    "percentage": 19000
+                                }
+                            ],
+                            "total_net_amount_final": 84,
+                            "total_gross_amount_final": 100,
+                            "taxes_final": [
+                                {
+                                    "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                    "net_amount": 84,
+                                    "gross_amount": 100,
+                                    "tax_amount": 16,
+                                    "name": "MwSt.",
+                                    "percentage": 19000
+                                }
+                            ],
+                            "id": "d8849a70-e03d-445f-bc6b-5412011fc211",
+                            "name": "Recup-Becherpfand",
+                            "set": {
+                                "id": "ae570887-650a-49d2-8212-c60330e18d59",
+                                "name": "Extras"
+                            },
+                            "quantity": 1,
+                            "discounts": null
+                        }
+                    ],
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:variant:MMX93P3Q:961c3ec7-0362-41e4-ac5d-78b809d5d968:219aec73-ccdb-41ac-bf26-1a7e8d28c521",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "item_id",
+                            "value_type": "TEXT",
+                            "value": "961c3ec7-0362-41e4-ac5d-78b809d5d968"
+                        },
+                        {
+                            "name": "variant_id",
+                            "value_type": "TEXT",
+                            "value": "219aec73-ccdb-41ac-bf26-1a7e8d28c521"
+                        }
+                    ]
+                },
+                {
+                    "id": "line-1",
+                    "type": "CATALOG",
+                    "name": "Kuchen",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 180,
+                        "total_net_amount": 168,
+                        "total_gross_amount": 180,
+                        "taxes": [
+                            {
+                                "id": "09285d48-2052-4d5a-9120-ebcaa597574c",
+                                "net_amount": 168,
+                                "gross_amount": 180,
+                                "tax_amount": 12,
+                                "name": "MwSt.",
+                                "percentage": 7000
+                            }
+                        ],
+                        "total_net_amount_final": 168,
+                        "total_gross_amount_final": 180,
+                        "taxes_final": [
+                            {
+                                "id": "09285d48-2052-4d5a-9120-ebcaa597574c",
+                                "net_amount": 168,
+                                "gross_amount": 180,
+                                "tax_amount": 12,
+                                "name": "MwSt.",
+                                "percentage": 7000
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": "IN_HOUSE",
+                    "note": null,
+                    "categories": [
+                        {
+                            "id": "2ce288b4-24f2-4366-8ae1-027e465619a5",
+                            "name": "Freiraum Café"
+                        }
+                    ],
+                    "modifiers": null,
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:variant:MMX93P3Q:f35484e2-f5de-4797-8e64-c1758a61c559:2a39b4d6-2665-4df5-a67b-68291cc3d166",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "variant_name",
+                            "value_type": "TEXT",
+                            "value": "VG Muffin Schoko"
+                        },
+                        {
+                            "name": "item_id",
+                            "value_type": "TEXT",
+                            "value": "f35484e2-f5de-4797-8e64-c1758a61c559"
+                        },
+                        {
+                            "name": "variant_id",
+                            "value_type": "TEXT",
+                            "value": "2a39b4d6-2665-4df5-a67b-68291cc3d166"
+                        }
+                    ]
+                }
+            ],
+            "price": {
+                "net_amount": 420,
+                "gross_amount": 480,
+                "taxes": [
+                    {
+                        "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                        "net_amount": 252,
+                        "gross_amount": 300,
+                        "tax_amount": 48,
+                        "name": "MwSt.",
+                        "percentage": 19000
+                    },
+                    {
+                        "id": "09285d48-2052-4d5a-9120-ebcaa597574c",
+                        "net_amount": 168,
+                        "gross_amount": 180,
+                        "tax_amount": 12,
+                        "name": "MwSt.",
+                        "percentage": 7000
+                    }
+                ],
+                "cart_discounts": null
+            },
+            "tax_mode": "GROSS",
+            "source": {
+                "channel": "POS",
+                "sub_channel": null,
+                "external_id": "71d2d4d9-d85d-4939-a7da-2b8fbe49db21",
+                "external_sub_channel_id": null
+            },
+            "payments": [
+                {
+                    "method": "card",
+                    "reference": "urn:sumup:charge:TAAA7M7UELM;1",
+                    "type": "purchase",
+                    "amount": 480,
+                    "status": "SUCCESSFUL",
+                    "processed_at": "2026-11-23T15:21:25.742Z",
+                    "apm_type": null,
+                    "card": {
+                        "brand": "mc",
+                        "type": "debit",
+                        "last_4_digits": "5207"
+                    },
+                    "gift_card": null
+                }
+            ],
+            "created_at": "2026-11-23T15:21:21.272Z",
+            "closed_at": "2026-11-23T15:21:25.742Z",
+            "state": "CLOSED",
+            "user_id": "115ba5a4-1b68-46db-8c6f-9b013edecd51",
+            "name": "Cappuccino Hafermilch, Kuchen",
+            "note": null
+        },
+        {
+            "id": "4902927e-3098-4beb-bfd4-deab23a03aca",
+            "currency": {
+                "code": "EUR",
+                "scale": 2
+            },
+            "items": [
+                {
+                    "id": "line-0",
+                    "type": "CATALOG",
+                    "name": "Cappuccino Hafermilch",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 200,
+                        "total_net_amount": 252,
+                        "total_gross_amount": 300,
+                        "taxes": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 252,
+                                "gross_amount": 300,
+                                "tax_amount": 48,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "total_net_amount_final": 252,
+                        "total_gross_amount_final": 300,
+                        "taxes_final": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 252,
+                                "gross_amount": 300,
+                                "tax_amount": 48,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": "IN_HOUSE",
+                    "note": null,
+                    "categories": [
+                        {
+                            "id": "2ce288b4-24f2-4366-8ae1-027e465619a5",
+                            "name": "Freiraum Café"
+                        }
+                    ],
+                    "modifiers": [
+                        {
+                            "unit_amount": 100,
+                            "total_net_amount": 84,
+                            "total_gross_amount": 100,
+                            "taxes": [
+                                {
+                                    "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                    "net_amount": 84,
+                                    "gross_amount": 100,
+                                    "tax_amount": 16,
+                                    "name": "MwSt.",
+                                    "percentage": 19000
+                                }
+                            ],
+                            "total_net_amount_final": 84,
+                            "total_gross_amount_final": 100,
+                            "taxes_final": [
+                                {
+                                    "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                    "net_amount": 84,
+                                    "gross_amount": 100,
+                                    "tax_amount": 16,
+                                    "name": "MwSt.",
+                                    "percentage": 19000
+                                }
+                            ],
+                            "id": "d8849a70-e03d-445f-bc6b-5412011fc211",
+                            "name": "Recup-Becherpfand",
+                            "set": {
+                                "id": "ae570887-650a-49d2-8212-c60330e18d59",
+                                "name": "Extras"
+                            },
+                            "quantity": 1,
+                            "discounts": null
+                        }
+                    ],
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:variant:MMX93P3Q:961c3ec7-0362-41e4-ac5d-78b809d5d968:219aec73-ccdb-41ac-bf26-1a7e8d28c521",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "item_id",
+                            "value_type": "TEXT",
+                            "value": "961c3ec7-0362-41e4-ac5d-78b809d5d968"
+                        },
+                        {
+                            "name": "variant_id",
+                            "value_type": "TEXT",
+                            "value": "219aec73-ccdb-41ac-bf26-1a7e8d28c521"
+                        }
+                    ]
+                },
+                {
+                    "id": "line-1",
+                    "type": "CATALOG",
+                    "name": "Kuchen",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 180,
+                        "total_net_amount": 168,
+                        "total_gross_amount": 180,
+                        "taxes": [
+                            {
+                                "id": "09285d48-2052-4d5a-9120-ebcaa597574c",
+                                "net_amount": 168,
+                                "gross_amount": 180,
+                                "tax_amount": 12,
+                                "name": "MwSt.",
+                                "percentage": 7000
+                            }
+                        ],
+                        "total_net_amount_final": 168,
+                        "total_gross_amount_final": 180,
+                        "taxes_final": [
+                            {
+                                "id": "09285d48-2052-4d5a-9120-ebcaa597574c",
+                                "net_amount": 168,
+                                "gross_amount": 180,
+                                "tax_amount": 12,
+                                "name": "MwSt.",
+                                "percentage": 7000
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": "IN_HOUSE",
+                    "note": null,
+                    "categories": [
+                        {
+                            "id": "2ce288b4-24f2-4366-8ae1-027e465619a5",
+                            "name": "Freiraum Café"
+                        }
+                    ],
+                    "modifiers": null,
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:variant:MMX93P3Q:f35484e2-f5de-4797-8e64-c1758a61c559:2a39b4d6-2665-4df5-a67b-68291cc3d166",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "variant_name",
+                            "value_type": "TEXT",
+                            "value": "VG Muffin Schoko"
+                        },
+                        {
+                            "name": "item_id",
+                            "value_type": "TEXT",
+                            "value": "f35484e2-f5de-4797-8e64-c1758a61c559"
+                        },
+                        {
+                            "name": "variant_id",
+                            "value_type": "TEXT",
+                            "value": "2a39b4d6-2665-4df5-a67b-68291cc3d166"
+                        }
+                    ]
+                }
+            ],
+            "price": {
+                "net_amount": 420,
+                "gross_amount": 480,
+                "taxes": [
+                    {
+                        "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                        "net_amount": 252,
+                        "gross_amount": 300,
+                        "tax_amount": 48,
+                        "name": "MwSt.",
+                        "percentage": 19000
+                    },
+                    {
+                        "id": "09285d48-2052-4d5a-9120-ebcaa597574c",
+                        "net_amount": 168,
+                        "gross_amount": 180,
+                        "tax_amount": 12,
+                        "name": "MwSt.",
+                        "percentage": 7000
+                    }
+                ],
+                "cart_discounts": null
+            },
+            "tax_mode": "GROSS",
+            "source": {
+                "channel": "POS",
+                "sub_channel": null,
+                "external_id": "329aa40c-706d-439a-83e4-8d8a2ed067b4",
+                "external_sub_channel_id": null
+            },
+            "payments": [
+                {
+                    "method": "card",
+                    "reference": "urn:sumup:charge:TAAA7M7UBTN;1",
+                    "type": "purchase",
+                    "amount": 480,
+                    "status": "SUCCESSFUL",
+                    "processed_at": "2026-11-23T15:21:08.307Z",
+                    "apm_type": null,
+                    "card": {
+                        "brand": "girocard",
+                        "type": "debit",
+                        "last_4_digits": "6232"
+                    },
+                    "gift_card": null
+                }
+            ],
+            "created_at": "2026-11-23T15:21:03.684Z",
+            "closed_at": "2026-11-23T15:21:08.307Z",
+            "state": "CLOSED",
+            "user_id": "115ba5a4-1b68-46db-8c6f-9b013edecd51",
+            "name": "Cappuccino Hafermilch, Kuchen",
+            "note": null
+        },
+        {
+            "id": "6a352678-88f6-4d12-b0c7-32463cc6c6f5",
+            "currency": {
+                "code": "EUR",
+                "scale": 2
+            },
+            "items": [
+                {
+                    "id": "line-0",
+                    "type": "CATALOG",
+                    "name": "Cappuccino Hafermilch",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 200,
+                        "total_net_amount": 252,
+                        "total_gross_amount": 300,
+                        "taxes": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 252,
+                                "gross_amount": 300,
+                                "tax_amount": 48,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "total_net_amount_final": 252,
+                        "total_gross_amount_final": 300,
+                        "taxes_final": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 252,
+                                "gross_amount": 300,
+                                "tax_amount": 48,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": "IN_HOUSE",
+                    "note": null,
+                    "categories": [
+                        {
+                            "id": "2ce288b4-24f2-4366-8ae1-027e465619a5",
+                            "name": "Freiraum Café"
+                        }
+                    ],
+                    "modifiers": [
+                        {
+                            "unit_amount": 100,
+                            "total_net_amount": 84,
+                            "total_gross_amount": 100,
+                            "taxes": [
+                                {
+                                    "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                    "net_amount": 84,
+                                    "gross_amount": 100,
+                                    "tax_amount": 16,
+                                    "name": "MwSt.",
+                                    "percentage": 19000
+                                }
+                            ],
+                            "total_net_amount_final": 84,
+                            "total_gross_amount_final": 100,
+                            "taxes_final": [
+                                {
+                                    "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                    "net_amount": 84,
+                                    "gross_amount": 100,
+                                    "tax_amount": 16,
+                                    "name": "MwSt.",
+                                    "percentage": 19000
+                                }
+                            ],
+                            "id": "d8849a70-e03d-445f-bc6b-5412011fc211",
+                            "name": "Recup-Becherpfand",
+                            "set": {
+                                "id": "ae570887-650a-49d2-8212-c60330e18d59",
+                                "name": "Extras"
+                            },
+                            "quantity": 1,
+                            "discounts": null
+                        }
+                    ],
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:variant:MMX93P3Q:961c3ec7-0362-41e4-ac5d-78b809d5d968:219aec73-ccdb-41ac-bf26-1a7e8d28c521",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "item_id",
+                            "value_type": "TEXT",
+                            "value": "961c3ec7-0362-41e4-ac5d-78b809d5d968"
+                        },
+                        {
+                            "name": "variant_id",
+                            "value_type": "TEXT",
+                            "value": "219aec73-ccdb-41ac-bf26-1a7e8d28c521"
+                        }
+                    ]
+                },
+                {
+                    "id": "line-1",
+                    "type": "CATALOG",
+                    "name": "Kuchen",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 180,
+                        "total_net_amount": 168,
+                        "total_gross_amount": 180,
+                        "taxes": [
+                            {
+                                "id": "09285d48-2052-4d5a-9120-ebcaa597574c",
+                                "net_amount": 168,
+                                "gross_amount": 180,
+                                "tax_amount": 12,
+                                "name": "MwSt.",
+                                "percentage": 7000
+                            }
+                        ],
+                        "total_net_amount_final": 168,
+                        "total_gross_amount_final": 180,
+                        "taxes_final": [
+                            {
+                                "id": "09285d48-2052-4d5a-9120-ebcaa597574c",
+                                "net_amount": 168,
+                                "gross_amount": 180,
+                                "tax_amount": 12,
+                                "name": "MwSt.",
+                                "percentage": 7000
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": "IN_HOUSE",
+                    "note": null,
+                    "categories": [
+                        {
+                            "id": "2ce288b4-24f2-4366-8ae1-027e465619a5",
+                            "name": "Freiraum Café"
+                        }
+                    ],
+                    "modifiers": null,
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:variant:MMX93P3Q:f35484e2-f5de-4797-8e64-c1758a61c559:2a39b4d6-2665-4df5-a67b-68291cc3d166",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "variant_name",
+                            "value_type": "TEXT",
+                            "value": "VG Muffin Schoko"
+                        },
+                        {
+                            "name": "item_id",
+                            "value_type": "TEXT",
+                            "value": "f35484e2-f5de-4797-8e64-c1758a61c559"
+                        },
+                        {
+                            "name": "variant_id",
+                            "value_type": "TEXT",
+                            "value": "2a39b4d6-2665-4df5-a67b-68291cc3d166"
+                        }
+                    ]
+                }
+            ],
+            "price": {
+                "net_amount": 420,
+                "gross_amount": 480,
+                "taxes": [
+                    {
+                        "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                        "net_amount": 252,
+                        "gross_amount": 300,
+                        "tax_amount": 48,
+                        "name": "MwSt.",
+                        "percentage": 19000
+                    },
+                    {
+                        "id": "09285d48-2052-4d5a-9120-ebcaa597574c",
+                        "net_amount": 168,
+                        "gross_amount": 180,
+                        "tax_amount": 12,
+                        "name": "MwSt.",
+                        "percentage": 7000
+                    }
+                ],
+                "cart_discounts": null
+            },
+            "tax_mode": "GROSS",
+            "source": {
+                "channel": "POS",
+                "sub_channel": null,
+                "external_id": "43652a5a-05e8-4d7c-83f0-b64d365f3074",
+                "external_sub_channel_id": null
+            },
+            "payments": [
+                {
+                    "method": "card",
+                    "reference": "urn:sumup:charge:TAAA7M7T7MR;1",
+                    "type": "purchase",
+                    "amount": 480,
+                    "status": "SUCCESSFUL",
+                    "processed_at": "2026-11-23T15:20:49.158Z",
+                    "apm_type": null,
+                    "card": {
+                        "brand": "visa",
+                        "type": "debit",
+                        "last_4_digits": "3265"
+                    },
+                    "gift_card": null
+                }
+            ],
+            "created_at": "2026-11-23T15:20:43.616Z",
+            "closed_at": "2026-11-23T15:20:49.158Z",
+            "state": "CLOSED",
+            "user_id": "115ba5a4-1b68-46db-8c6f-9b013edecd51",
+            "name": "Cappuccino Hafermilch, Kuchen",
+            "note": null
+        },
+        {
+            "id": "b085eae5-e537-484f-acf3-9c8821a6d8a2",
+            "currency": {
+                "code": "EUR",
+                "scale": 2
+            },
+            "items": [
+                {
+                    "id": "line-0",
+                    "type": "CATALOG",
+                    "name": "1_Recup",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 100,
+                        "total_net_amount": 100,
+                        "total_gross_amount": 100,
+                        "taxes": [
+                            {
+                                "id": "342779df-47d7-4091-aff0-0c56a1451495",
+                                "net_amount": 100,
+                                "gross_amount": 100,
+                                "tax_amount": 0,
+                                "name": "MwSt.",
+                                "percentage": 0
+                            }
+                        ],
+                        "total_net_amount_final": 100,
+                        "total_gross_amount_final": 100,
+                        "taxes_final": [
+                            {
+                                "id": "342779df-47d7-4091-aff0-0c56a1451495",
+                                "net_amount": 100,
+                                "gross_amount": 100,
+                                "tax_amount": 0,
+                                "name": "MwSt.",
+                                "percentage": 0
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": "IN_HOUSE",
+                    "note": null,
+                    "categories": [
+                        {
+                            "id": "2ce288b4-24f2-4366-8ae1-027e465619a5",
+                            "name": "Freiraum Café"
+                        }
+                    ],
+                    "modifiers": null,
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:variant:MMX93P3Q:52099850-28c1-42b6-90ea-491b204a7ac5:b15108f6-ae5f-44ba-865d-cd78592274f8",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "item_id",
+                            "value_type": "TEXT",
+                            "value": "52099850-28c1-42b6-90ea-491b204a7ac5"
+                        },
+                        {
+                            "name": "variant_id",
+                            "value_type": "TEXT",
+                            "value": "b15108f6-ae5f-44ba-865d-cd78592274f8"
+                        }
+                    ]
+                },
+                {
+                    "id": "line-1",
+                    "type": "DEPOSIT",
+                    "name": "Recup Becher",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 100,
+                        "total_net_amount": -84,
+                        "total_gross_amount": -100,
+                        "taxes": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": -84,
+                                "gross_amount": -100,
+                                "tax_amount": -16,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "total_net_amount_final": -84,
+                        "total_gross_amount_final": -100,
+                        "taxes_final": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": -84,
+                                "gross_amount": -100,
+                                "tax_amount": -16,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": null,
+                    "note": null,
+                    "categories": null,
+                    "modifiers": null,
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:deposit:MMX93P3Q:7fb7e8f1-212b-45d9-8ef9-a23dd88ef8b8",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "operation_type",
+                            "value_type": "TEXT",
+                            "value": "RETURN"
+                        }
+                    ]
+                }
+            ],
+            "price": {
+                "net_amount": 16,
+                "gross_amount": 0,
+                "taxes": [
+                    {
+                        "id": "342779df-47d7-4091-aff0-0c56a1451495",
+                        "net_amount": 100,
+                        "gross_amount": 100,
+                        "tax_amount": 0,
+                        "name": "MwSt.",
+                        "percentage": 0
+                    },
+                    {
+                        "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                        "net_amount": -84,
+                        "gross_amount": -100,
+                        "tax_amount": -16,
+                        "name": "MwSt.",
+                        "percentage": 19000
+                    }
+                ],
+                "cart_discounts": null
+            },
+            "tax_mode": "GROSS",
+            "source": {
+                "channel": "POS",
+                "sub_channel": null,
+                "external_id": "70da55f4-ae4e-4e30-b14f-a0b655e919f2",
+                "external_sub_channel_id": null
+            },
+            "payments": [],
+            "created_at": "2026-11-23T15:20:00.332Z",
+            "closed_at": "2026-11-23T15:20:00.332Z",
+            "state": "CLOSED",
+            "user_id": "115ba5a4-1b68-46db-8c6f-9b013edecd51",
+            "name": "1_Recup, Recup Becher",
+            "note": null
+        },
+        {
+            "id": "a462b3e2-4d8d-4206-ae9e-89e4efc7e0ff",
+            "currency": {
+                "code": "EUR",
+                "scale": 2
+            },
+            "items": [
+                {
+                    "id": "line-0",
+                    "type": "CATALOG",
+                    "name": "1_Recup",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 100,
+                        "total_net_amount": 100,
+                        "total_gross_amount": 100,
+                        "taxes": [
+                            {
+                                "id": "342779df-47d7-4091-aff0-0c56a1451495",
+                                "net_amount": 100,
+                                "gross_amount": 100,
+                                "tax_amount": 0,
+                                "name": "MwSt.",
+                                "percentage": 0
+                            }
+                        ],
+                        "total_net_amount_final": 100,
+                        "total_gross_amount_final": 100,
+                        "taxes_final": [
+                            {
+                                "id": "342779df-47d7-4091-aff0-0c56a1451495",
+                                "net_amount": 100,
+                                "gross_amount": 100,
+                                "tax_amount": 0,
+                                "name": "MwSt.",
+                                "percentage": 0
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": "IN_HOUSE",
+                    "note": null,
+                    "categories": [
+                        {
+                            "id": "2ce288b4-24f2-4366-8ae1-027e465619a5",
+                            "name": "Freiraum Café"
+                        }
+                    ],
+                    "modifiers": null,
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:variant:MMX93P3Q:52099850-28c1-42b6-90ea-491b204a7ac5:b15108f6-ae5f-44ba-865d-cd78592274f8",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "item_id",
+                            "value_type": "TEXT",
+                            "value": "52099850-28c1-42b6-90ea-491b204a7ac5"
+                        },
+                        {
+                            "name": "variant_id",
+                            "value_type": "TEXT",
+                            "value": "b15108f6-ae5f-44ba-865d-cd78592274f8"
+                        }
+                    ]
+                },
+                {
+                    "id": "line-1",
+                    "type": "DEPOSIT",
+                    "name": "Recup Becher",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 100,
+                        "total_net_amount": -84,
+                        "total_gross_amount": -100,
+                        "taxes": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": -84,
+                                "gross_amount": -100,
+                                "tax_amount": -16,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "total_net_amount_final": -84,
+                        "total_gross_amount_final": -100,
+                        "taxes_final": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": -84,
+                                "gross_amount": -100,
+                                "tax_amount": -16,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": null,
+                    "note": null,
+                    "categories": null,
+                    "modifiers": null,
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:deposit:MMX93P3Q:7fb7e8f1-212b-45d9-8ef9-a23dd88ef8b8",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "operation_type",
+                            "value_type": "TEXT",
+                            "value": "RETURN"
+                        }
+                    ]
+                }
+            ],
+            "price": {
+                "net_amount": 16,
+                "gross_amount": 0,
+                "taxes": [
+                    {
+                        "id": "342779df-47d7-4091-aff0-0c56a1451495",
+                        "net_amount": 100,
+                        "gross_amount": 100,
+                        "tax_amount": 0,
+                        "name": "MwSt.",
+                        "percentage": 0
+                    },
+                    {
+                        "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                        "net_amount": -84,
+                        "gross_amount": -100,
+                        "tax_amount": -16,
+                        "name": "MwSt.",
+                        "percentage": 19000
+                    }
+                ],
+                "cart_discounts": null
+            },
+            "tax_mode": "GROSS",
+            "source": {
+                "channel": "POS",
+                "sub_channel": null,
+                "external_id": "7b2ec99e-74ed-4300-905c-3e64f2a11465",
+                "external_sub_channel_id": null
+            },
+            "payments": [],
+            "created_at": "2026-11-23T15:19:50.599Z",
+            "closed_at": "2026-11-23T15:19:50.599Z",
+            "state": "CLOSED",
+            "user_id": "115ba5a4-1b68-46db-8c6f-9b013edecd51",
+            "name": "1_Recup, Recup Becher",
+            "note": null
+        },
+        {
+            "id": "76c2fe8d-f4e9-4d3a-89a0-f7d0283ace3f",
+            "currency": {
+                "code": "EUR",
+                "scale": 2
+            },
+            "items": [
+                {
+                    "id": "line-0",
+                    "type": "CATALOG",
+                    "name": "1_Recup",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 100,
+                        "total_net_amount": 100,
+                        "total_gross_amount": 100,
+                        "taxes": [
+                            {
+                                "id": "342779df-47d7-4091-aff0-0c56a1451495",
+                                "net_amount": 100,
+                                "gross_amount": 100,
+                                "tax_amount": 0,
+                                "name": "MwSt.",
+                                "percentage": 0
+                            }
+                        ],
+                        "total_net_amount_final": 100,
+                        "total_gross_amount_final": 100,
+                        "taxes_final": [
+                            {
+                                "id": "342779df-47d7-4091-aff0-0c56a1451495",
+                                "net_amount": 100,
+                                "gross_amount": 100,
+                                "tax_amount": 0,
+                                "name": "MwSt.",
+                                "percentage": 0
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": "IN_HOUSE",
+                    "note": null,
+                    "categories": [
+                        {
+                            "id": "2ce288b4-24f2-4366-8ae1-027e465619a5",
+                            "name": "Freiraum Café"
+                        }
+                    ],
+                    "modifiers": null,
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:variant:MMX93P3Q:52099850-28c1-42b6-90ea-491b204a7ac5:b15108f6-ae5f-44ba-865d-cd78592274f8",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "item_id",
+                            "value_type": "TEXT",
+                            "value": "52099850-28c1-42b6-90ea-491b204a7ac5"
+                        },
+                        {
+                            "name": "variant_id",
+                            "value_type": "TEXT",
+                            "value": "b15108f6-ae5f-44ba-865d-cd78592274f8"
+                        }
+                    ]
+                },
+                {
+                    "id": "line-1",
+                    "type": "DEPOSIT",
+                    "name": "Recup Becher",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 100,
+                        "total_net_amount": -84,
+                        "total_gross_amount": -100,
+                        "taxes": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": -84,
+                                "gross_amount": -100,
+                                "tax_amount": -16,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "total_net_amount_final": -84,
+                        "total_gross_amount_final": -100,
+                        "taxes_final": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": -84,
+                                "gross_amount": -100,
+                                "tax_amount": -16,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": null,
+                    "note": null,
+                    "categories": null,
+                    "modifiers": null,
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:deposit:MMX93P3Q:7fb7e8f1-212b-45d9-8ef9-a23dd88ef8b8",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "operation_type",
+                            "value_type": "TEXT",
+                            "value": "RETURN"
+                        }
+                    ]
+                }
+            ],
+            "price": {
+                "net_amount": 16,
+                "gross_amount": 0,
+                "taxes": [
+                    {
+                        "id": "342779df-47d7-4091-aff0-0c56a1451495",
+                        "net_amount": 100,
+                        "gross_amount": 100,
+                        "tax_amount": 0,
+                        "name": "MwSt.",
+                        "percentage": 0
+                    },
+                    {
+                        "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                        "net_amount": -84,
+                        "gross_amount": -100,
+                        "tax_amount": -16,
+                        "name": "MwSt.",
+                        "percentage": 19000
+                    }
+                ],
+                "cart_discounts": null
+            },
+            "tax_mode": "GROSS",
+            "source": {
+                "channel": "POS",
+                "sub_channel": null,
+                "external_id": "37592b22-1933-4e54-a66c-4e037f05656a",
+                "external_sub_channel_id": null
+            },
+            "payments": [],
+            "created_at": "2026-11-23T15:19:42.345Z",
+            "closed_at": "2026-11-23T15:19:42.345Z",
+            "state": "CLOSED",
+            "user_id": "115ba5a4-1b68-46db-8c6f-9b013edecd51",
+            "name": "1_Recup, Recup Becher",
+            "note": null
+        },
+        {
+            "id": "ec996611-9124-4eec-832b-9a7586dbe28a",
+            "currency": {
+                "code": "EUR",
+                "scale": 2
+            },
+            "items": [
+                {
+                    "id": "line-0",
+                    "type": "CATALOG",
+                    "name": "Cappuccino Vollmilch",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 200,
+                        "total_net_amount": 187,
+                        "total_gross_amount": 200,
+                        "taxes": [
+                            {
+                                "id": "09285d48-2052-4d5a-9120-ebcaa597574c",
+                                "net_amount": 187,
+                                "gross_amount": 200,
+                                "tax_amount": 13,
+                                "name": "MwSt.",
+                                "percentage": 7000
+                            }
+                        ],
+                        "total_net_amount_final": 187,
+                        "total_gross_amount_final": 200,
+                        "taxes_final": [
+                            {
+                                "id": "09285d48-2052-4d5a-9120-ebcaa597574c",
+                                "net_amount": 187,
+                                "gross_amount": 200,
+                                "tax_amount": 13,
+                                "name": "MwSt.",
+                                "percentage": 7000
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": "IN_HOUSE",
+                    "note": null,
+                    "categories": [
+                        {
+                            "id": "2ce288b4-24f2-4366-8ae1-027e465619a5",
+                            "name": "Freiraum Café"
+                        }
+                    ],
+                    "modifiers": null,
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:variant:MMX93P3Q:ef713af5-5950-4676-a688-db23246b8153:e2821fe6-4b3f-4c99-a8b0-013e87c20bdf",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "item_id",
+                            "value_type": "TEXT",
+                            "value": "ef713af5-5950-4676-a688-db23246b8153"
+                        },
+                        {
+                            "name": "variant_id",
+                            "value_type": "TEXT",
+                            "value": "e2821fe6-4b3f-4c99-a8b0-013e87c20bdf"
+                        }
+                    ]
+                }
+            ],
+            "price": {
+                "net_amount": 187,
+                "gross_amount": 200,
+                "taxes": [
+                    {
+                        "id": "09285d48-2052-4d5a-9120-ebcaa597574c",
+                        "net_amount": 187,
+                        "gross_amount": 200,
+                        "tax_amount": 13,
+                        "name": "MwSt.",
+                        "percentage": 7000
+                    }
+                ],
+                "cart_discounts": null
+            },
+            "tax_mode": "GROSS",
+            "source": {
+                "channel": "POS",
+                "sub_channel": null,
+                "external_id": "f25b8933-9c6e-4dff-a71b-df8c7461ca3b",
+                "external_sub_channel_id": null
+            },
+            "payments": [
+                {
+                    "method": "card",
+                    "reference": "urn:sumup:charge:TAAA7M7TM4C;1",
+                    "type": "purchase",
+                    "amount": 200,
+                    "status": "SUCCESSFUL",
+                    "processed_at": "2026-11-23T15:19:13.622Z",
+                    "apm_type": null,
+                    "card": {
+                        "brand": "girocard",
+                        "type": "debit",
+                        "last_4_digits": "6138"
+                    },
+                    "gift_card": null
+                }
+            ],
+            "created_at": "2026-11-23T15:19:05.842Z",
+            "closed_at": "2026-11-23T15:19:13.622Z",
+            "state": "CLOSED",
+            "user_id": "115ba5a4-1b68-46db-8c6f-9b013edecd51",
+            "name": "Cappuccino Vollmilch",
+            "note": null
+        },
+        {
+            "id": "d80d97da-4906-4ce7-a1e7-1b94bd81cb9b",
+            "currency": {
+                "code": "EUR",
+                "scale": 2
+            },
+            "items": [
+                {
+                    "id": "line-0",
+                    "type": "CATALOG",
+                    "name": "Cappuccino Hafermilch",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 200,
+                        "total_net_amount": 168,
+                        "total_gross_amount": 200,
+                        "taxes": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 168,
+                                "gross_amount": 200,
+                                "tax_amount": 32,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "total_net_amount_final": 168,
+                        "total_gross_amount_final": 200,
+                        "taxes_final": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 168,
+                                "gross_amount": 200,
+                                "tax_amount": 32,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": "IN_HOUSE",
+                    "note": null,
+                    "categories": [
+                        {
+                            "id": "2ce288b4-24f2-4366-8ae1-027e465619a5",
+                            "name": "Freiraum Café"
+                        }
+                    ],
+                    "modifiers": null,
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:variant:MMX93P3Q:961c3ec7-0362-41e4-ac5d-78b809d5d968:219aec73-ccdb-41ac-bf26-1a7e8d28c521",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "item_id",
+                            "value_type": "TEXT",
+                            "value": "961c3ec7-0362-41e4-ac5d-78b809d5d968"
+                        },
+                        {
+                            "name": "variant_id",
+                            "value_type": "TEXT",
+                            "value": "219aec73-ccdb-41ac-bf26-1a7e8d28c521"
+                        }
+                    ]
+                }
+            ],
+            "price": {
+                "net_amount": 168,
+                "gross_amount": 200,
+                "taxes": [
+                    {
+                        "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                        "net_amount": 168,
+                        "gross_amount": 200,
+                        "tax_amount": 32,
+                        "name": "MwSt.",
+                        "percentage": 19000
+                    }
+                ],
+                "cart_discounts": null
+            },
+            "tax_mode": "GROSS",
+            "source": {
+                "channel": "POS",
+                "sub_channel": null,
+                "external_id": "6473f852-5893-4c63-8d34-ddd187a87bcc",
+                "external_sub_channel_id": null
+            },
+            "payments": [
+                {
+                    "method": "card",
+                    "reference": "urn:sumup:charge:TAAA7M7TGA6;1",
+                    "type": "purchase",
+                    "amount": 200,
+                    "status": "SUCCESSFUL",
+                    "processed_at": "2026-11-23T15:18:44.816Z",
+                    "apm_type": null,
+                    "card": {
+                        "brand": "visa",
+                        "type": "debit",
+                        "last_4_digits": "7656"
+                    },
+                    "gift_card": null
+                }
+            ],
+            "created_at": "2026-11-23T15:18:35.357Z",
+            "closed_at": "2026-11-23T15:18:44.816Z",
+            "state": "CLOSED",
+            "user_id": "115ba5a4-1b68-46db-8c6f-9b013edecd51",
+            "name": "Cappuccino Hafermilch",
+            "note": null
+        },
+        {
+            "id": "98711056-322b-4b24-aac5-ecc839b98652",
+            "currency": {
+                "code": "EUR",
+                "scale": 2
+            },
+            "items": [
+                {
+                    "id": "line-0",
+                    "type": "CATALOG",
+                    "name": "Flat White Hafermilch",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 200,
+                        "total_net_amount": 168,
+                        "total_gross_amount": 200,
+                        "taxes": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 168,
+                                "gross_amount": 200,
+                                "tax_amount": 32,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "total_net_amount_final": 168,
+                        "total_gross_amount_final": 200,
+                        "taxes_final": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 168,
+                                "gross_amount": 200,
+                                "tax_amount": 32,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": "IN_HOUSE",
+                    "note": null,
+                    "categories": [
+                        {
+                            "id": "2ce288b4-24f2-4366-8ae1-027e465619a5",
+                            "name": "Freiraum Café"
+                        }
+                    ],
+                    "modifiers": null,
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:variant:MMX93P3Q:34939e33-a846-4f35-b8f0-cff00322df10:32261c6a-28d3-4bc4-a487-213654120a91",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "item_id",
+                            "value_type": "TEXT",
+                            "value": "34939e33-a846-4f35-b8f0-cff00322df10"
+                        },
+                        {
+                            "name": "variant_id",
+                            "value_type": "TEXT",
+                            "value": "32261c6a-28d3-4bc4-a487-213654120a91"
+                        }
+                    ]
+                },
+                {
+                    "id": "line-1",
+                    "type": "CATALOG",
+                    "name": "Chai Hafermilch",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 200,
+                        "total_net_amount": 252,
+                        "total_gross_amount": 300,
+                        "taxes": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 252,
+                                "gross_amount": 300,
+                                "tax_amount": 48,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "total_net_amount_final": 252,
+                        "total_gross_amount_final": 300,
+                        "taxes_final": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 252,
+                                "gross_amount": 300,
+                                "tax_amount": 48,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": "IN_HOUSE",
+                    "note": null,
+                    "categories": [
+                        {
+                            "id": "2ce288b4-24f2-4366-8ae1-027e465619a5",
+                            "name": "Freiraum Café"
+                        }
+                    ],
+                    "modifiers": [
+                        {
+                            "unit_amount": 100,
+                            "total_net_amount": 84,
+                            "total_gross_amount": 100,
+                            "taxes": [
+                                {
+                                    "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                    "net_amount": 84,
+                                    "gross_amount": 100,
+                                    "tax_amount": 16,
+                                    "name": "MwSt.",
+                                    "percentage": 19000
+                                }
+                            ],
+                            "total_net_amount_final": 84,
+                            "total_gross_amount_final": 100,
+                            "taxes_final": [
+                                {
+                                    "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                    "net_amount": 84,
+                                    "gross_amount": 100,
+                                    "tax_amount": 16,
+                                    "name": "MwSt.",
+                                    "percentage": 19000
+                                }
+                            ],
+                            "id": "d8849a70-e03d-445f-bc6b-5412011fc211",
+                            "name": "Recup-Becherpfand",
+                            "set": {
+                                "id": "ae570887-650a-49d2-8212-c60330e18d59",
+                                "name": "Extras"
+                            },
+                            "quantity": 1,
+                            "discounts": null
+                        }
+                    ],
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:variant:MMX93P3Q:b226cd88-aa3d-4514-92b8-7d2da9428517:b0fb808f-7a8a-478a-b587-9422a01418f7",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "item_id",
+                            "value_type": "TEXT",
+                            "value": "b226cd88-aa3d-4514-92b8-7d2da9428517"
+                        },
+                        {
+                            "name": "variant_id",
+                            "value_type": "TEXT",
+                            "value": "b0fb808f-7a8a-478a-b587-9422a01418f7"
+                        }
+                    ]
+                },
+                {
+                    "id": "line-2",
+                    "type": "CATALOG",
+                    "name": "Cappuccino Hafermilch",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 200,
+                        "total_net_amount": 252,
+                        "total_gross_amount": 300,
+                        "taxes": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 252,
+                                "gross_amount": 300,
+                                "tax_amount": 48,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "total_net_amount_final": 252,
+                        "total_gross_amount_final": 300,
+                        "taxes_final": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 252,
+                                "gross_amount": 300,
+                                "tax_amount": 48,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": "IN_HOUSE",
+                    "note": null,
+                    "categories": [
+                        {
+                            "id": "2ce288b4-24f2-4366-8ae1-027e465619a5",
+                            "name": "Freiraum Café"
+                        }
+                    ],
+                    "modifiers": [
+                        {
+                            "unit_amount": 100,
+                            "total_net_amount": 84,
+                            "total_gross_amount": 100,
+                            "taxes": [
+                                {
+                                    "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                    "net_amount": 84,
+                                    "gross_amount": 100,
+                                    "tax_amount": 16,
+                                    "name": "MwSt.",
+                                    "percentage": 19000
+                                }
+                            ],
+                            "total_net_amount_final": 84,
+                            "total_gross_amount_final": 100,
+                            "taxes_final": [
+                                {
+                                    "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                    "net_amount": 84,
+                                    "gross_amount": 100,
+                                    "tax_amount": 16,
+                                    "name": "MwSt.",
+                                    "percentage": 19000
+                                }
+                            ],
+                            "id": "d8849a70-e03d-445f-bc6b-5412011fc211",
+                            "name": "Recup-Becherpfand",
+                            "set": {
+                                "id": "ae570887-650a-49d2-8212-c60330e18d59",
+                                "name": "Extras"
+                            },
+                            "quantity": 1,
+                            "discounts": null
+                        }
+                    ],
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:variant:MMX93P3Q:961c3ec7-0362-41e4-ac5d-78b809d5d968:219aec73-ccdb-41ac-bf26-1a7e8d28c521",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "item_id",
+                            "value_type": "TEXT",
+                            "value": "961c3ec7-0362-41e4-ac5d-78b809d5d968"
+                        },
+                        {
+                            "name": "variant_id",
+                            "value_type": "TEXT",
+                            "value": "219aec73-ccdb-41ac-bf26-1a7e8d28c521"
+                        }
+                    ]
+                },
+                {
+                    "id": "line-3",
+                    "type": "CATALOG",
+                    "name": "Cappuccino Hafermilch",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 200,
+                        "total_net_amount": 252,
+                        "total_gross_amount": 300,
+                        "taxes": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 252,
+                                "gross_amount": 300,
+                                "tax_amount": 48,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "total_net_amount_final": 252,
+                        "total_gross_amount_final": 300,
+                        "taxes_final": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 252,
+                                "gross_amount": 300,
+                                "tax_amount": 48,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": "IN_HOUSE",
+                    "note": null,
+                    "categories": [
+                        {
+                            "id": "2ce288b4-24f2-4366-8ae1-027e465619a5",
+                            "name": "Freiraum Café"
+                        }
+                    ],
+                    "modifiers": [
+                        {
+                            "unit_amount": 100,
+                            "total_net_amount": 84,
+                            "total_gross_amount": 100,
+                            "taxes": [
+                                {
+                                    "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                    "net_amount": 84,
+                                    "gross_amount": 100,
+                                    "tax_amount": 16,
+                                    "name": "MwSt.",
+                                    "percentage": 19000
+                                }
+                            ],
+                            "total_net_amount_final": 84,
+                            "total_gross_amount_final": 100,
+                            "taxes_final": [
+                                {
+                                    "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                    "net_amount": 84,
+                                    "gross_amount": 100,
+                                    "tax_amount": 16,
+                                    "name": "MwSt.",
+                                    "percentage": 19000
+                                }
+                            ],
+                            "id": "d8849a70-e03d-445f-bc6b-5412011fc211",
+                            "name": "Recup-Becherpfand",
+                            "set": {
+                                "id": "ae570887-650a-49d2-8212-c60330e18d59",
+                                "name": "Extras"
+                            },
+                            "quantity": 1,
+                            "discounts": null
+                        }
+                    ],
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:variant:MMX93P3Q:961c3ec7-0362-41e4-ac5d-78b809d5d968:219aec73-ccdb-41ac-bf26-1a7e8d28c521",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "item_id",
+                            "value_type": "TEXT",
+                            "value": "961c3ec7-0362-41e4-ac5d-78b809d5d968"
+                        },
+                        {
+                            "name": "variant_id",
+                            "value_type": "TEXT",
+                            "value": "219aec73-ccdb-41ac-bf26-1a7e8d28c521"
+                        }
+                    ]
+                }
+            ],
+            "price": {
+                "net_amount": 924,
+                "gross_amount": 1100,
+                "taxes": [
+                    {
+                        "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                        "net_amount": 924,
+                        "gross_amount": 1100,
+                        "tax_amount": 176,
+                        "name": "MwSt.",
+                        "percentage": 19000
+                    }
+                ],
+                "cart_discounts": null
+            },
+            "tax_mode": "GROSS",
+            "source": {
+                "channel": "POS",
+                "sub_channel": null,
+                "external_id": "046c5f9d-963e-4f84-9cce-8bf9c14aa572",
+                "external_sub_channel_id": null
+            },
+            "payments": [
+                {
+                    "method": "card",
+                    "reference": "urn:sumup:charge:TAAA7M7SXAV;1",
+                    "type": "purchase",
+                    "amount": 1100,
+                    "status": "SUCCESSFUL",
+                    "processed_at": "2026-11-23T15:17:12.156Z",
+                    "apm_type": null,
+                    "card": {
+                        "brand": "girocard",
+                        "type": "debit",
+                        "last_4_digits": "5542"
+                    },
+                    "gift_card": null
+                }
+            ],
+            "created_at": "2026-11-23T15:17:06.422Z",
+            "closed_at": "2026-11-23T15:17:12.156Z",
+            "state": "CLOSED",
+            "user_id": "115ba5a4-1b68-46db-8c6f-9b013edecd51",
+            "name": "Flat White Hafermilch, Chai Hafermilch, Cappuccino Hafermilch, Cappuccino Hafermilch",
+            "note": null
+        },
+        {
+            "id": "eee1d761-e60e-40ad-9a27-f35131259584",
+            "currency": {
+                "code": "EUR",
+                "scale": 2
+            },
+            "items": [
+                {
+                    "id": "line-0",
+                    "type": "CATALOG",
+                    "name": "Americano",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 100,
+                        "total_net_amount": 84,
+                        "total_gross_amount": 100,
+                        "taxes": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 84,
+                                "gross_amount": 100,
+                                "tax_amount": 16,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "total_net_amount_final": 84,
+                        "total_gross_amount_final": 100,
+                        "taxes_final": [
+                            {
+                                "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                                "net_amount": 84,
+                                "gross_amount": 100,
+                                "tax_amount": 16,
+                                "name": "MwSt.",
+                                "percentage": 19000
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": "IN_HOUSE",
+                    "note": null,
+                    "categories": [
+                        {
+                            "id": "2ce288b4-24f2-4366-8ae1-027e465619a5",
+                            "name": "Freiraum Café"
+                        }
+                    ],
+                    "modifiers": null,
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:variant:MMX93P3Q:9914b268-61fb-4875-9479-d147788edce5:a452e65e-a17a-44a5-b6f3-993668e2aa83",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "item_id",
+                            "value_type": "TEXT",
+                            "value": "9914b268-61fb-4875-9479-d147788edce5"
+                        },
+                        {
+                            "name": "variant_id",
+                            "value_type": "TEXT",
+                            "value": "a452e65e-a17a-44a5-b6f3-993668e2aa83"
+                        }
+                    ]
+                },
+                {
+                    "id": "line-1",
+                    "type": "CATALOG",
+                    "name": "Kuchen",
+                    "quantity": 1,
+                    "unit_of_measure": {
+                        "group_id": "each",
+                        "unit_id": "each.each",
+                        "unit_ratio": 1
+                    },
+                    "price": {
+                        "unit_amount": 180,
+                        "total_net_amount": 168,
+                        "total_gross_amount": 180,
+                        "taxes": [
+                            {
+                                "id": "09285d48-2052-4d5a-9120-ebcaa597574c",
+                                "net_amount": 168,
+                                "gross_amount": 180,
+                                "tax_amount": 12,
+                                "name": "MwSt.",
+                                "percentage": 7000
+                            }
+                        ],
+                        "total_net_amount_final": 168,
+                        "total_gross_amount_final": 180,
+                        "taxes_final": [
+                            {
+                                "id": "09285d48-2052-4d5a-9120-ebcaa597574c",
+                                "net_amount": 168,
+                                "gross_amount": 180,
+                                "tax_amount": 12,
+                                "name": "MwSt.",
+                                "percentage": 7000
+                            }
+                        ],
+                        "discounts": null
+                    },
+                    "service_type": "IN_HOUSE",
+                    "note": null,
+                    "categories": [
+                        {
+                            "id": "2ce288b4-24f2-4366-8ae1-027e465619a5",
+                            "name": "Freiraum Café"
+                        }
+                    ],
+                    "modifiers": null,
+                    "references": {
+                        "catalog_source": "SUMUP",
+                        "catalog_reference": "urn:sumup:pos:variant:MMX93P3Q:f35484e2-f5de-4797-8e64-c1758a61c559:cdc507f0-5ad2-4c0d-9246-c122ca45a882",
+                        "external_id": null,
+                        "sku": null
+                    },
+                    "features": [
+                        {
+                            "name": "variant_name",
+                            "value_type": "TEXT",
+                            "value": "VG Muffin Blaubeere"
+                        },
+                        {
+                            "name": "item_id",
+                            "value_type": "TEXT",
+                            "value": "f35484e2-f5de-4797-8e64-c1758a61c559"
+                        },
+                        {
+                            "name": "variant_id",
+                            "value_type": "TEXT",
+                            "value": "cdc507f0-5ad2-4c0d-9246-c122ca45a882"
+                        }
+                    ]
+                }
+            ],
+            "price": {
+                "net_amount": 252,
+                "gross_amount": 280,
+                "taxes": [
+                    {
+                        "id": "ba291496-fce7-48ea-b625-57dcc5c9b1cc",
+                        "net_amount": 84,
+                        "gross_amount": 100,
+                        "tax_amount": 16,
+                        "name": "MwSt.",
+                        "percentage": 19000
+                    },
+                    {
+                        "id": "09285d48-2052-4d5a-9120-ebcaa597574c",
+                        "net_amount": 168,
+                        "gross_amount": 180,
+                        "tax_amount": 12,
+                        "name": "MwSt.",
+                        "percentage": 7000
+                    }
+                ],
+                "cart_discounts": null
+            },
+            "tax_mode": "GROSS",
+            "source": {
+                "channel": "POS",
+                "sub_channel": null,
+                "external_id": "43600ea5-daba-4484-819e-2436549af058",
+                "external_sub_channel_id": null
+            },
+            "payments": [
+                {
+                    "method": "card",
+                    "reference": "urn:sumup:charge:TAAA7M7R23L;1",
+                    "type": "purchase",
+                    "amount": 280,
+                    "status": "SUCCESSFUL",
+                    "processed_at": "2026-11-23T15:14:46.037Z",
+                    "apm_type": null,
+                    "card": {
+                        "brand": "mc",
+                        "type": "debit",
+                        "last_4_digits": "6398"
+                    },
+                    "gift_card": null
+                }
+            ],
+            "created_at": "2026-11-23T15:14:40.458Z",
+            "closed_at": "2026-11-23T15:14:46.037Z",
+            "state": "CLOSED",
+            "user_id": "115ba5a4-1b68-46db-8c6f-9b013edecd51",
+            "name": "Americano, Kuchen",
+            "note": null
+        }
+    ],
+    "pagination_token": "eyJuZXdlc3RFeGNsdXNpdmVFcG9jaE1pbGxpcyI6MTc5NTQ0Njg4NjAzN30"
+}

@@ -96,12 +96,13 @@ setInterval(() => {
 // ---------- SumUp ----------
 const apiKey = process.env.SUMUP_API_KEY
 const merchant = process.env.SUMUP_MERCHANT_CODE
+const sumupResponseFile = process.env.SUMUP_RESPONSE_FILE
 
 // Artikelname plus Modifier (z. B. "Cappuccino (Hafermilch)"); ToGo-Modifier (Pfand) werden nicht ins Label geschrieben, sondern setzen togo
 function orderItem(item) {
 	const mods = (item.modifiers || []).map(m => m.name).filter(Boolean)
 	const shown = mods.filter(n => !TOGO_MODIFIER.test(n))
-	return { label: item.name + (shown.length ? ` (${shown.join(', ')})` : ''), togo: mods.some(n => TOGO_MODIFIER.test(n)) }
+	return { label: item.name + (shown.length ? ` (${shown.join(', ')})` : ''), togo: item.togo === true || mods.some(n => TOGO_MODIFIER.test(n)) }
 }
 
 // Artikel gehört zur Kategorie ITEM_CATEGORY (sale.items[].categories[].name)
@@ -117,6 +118,17 @@ const SALES_URL = () => `https://api.sumup.com/v1.0/merchants/${encodeURICompone
 const skipped = new Set() // Verkäufe ohne passende Artikel (nur im Speicher), damit sie nicht bei jedem Poll neu geladen werden
 
 async function sumup(url, body) {
+	if (sumupResponseFile) {
+		const response = JSON.parse(await fs.readFile(sumupResponseFile, 'utf8'))
+		const sales = Array.isArray(response) ? response : response.id ? [response] : response.items
+		if (!Array.isArray(sales)) throw new Error(`Invalid SumUp response in ${sumupResponseFile}: expected an items array`)
+		if (url.endsWith('/search')) return { items: sales }
+		const saleId = decodeURIComponent(url.slice(url.lastIndexOf('/') + 1))
+		const sale = sales.find(item => item.id === saleId)
+		if (!sale) throw new Error(`Sale ${saleId} not found in ${sumupResponseFile}`)
+		return sale
+	}
+
 	const res = await fetch(url, {
 		method: body ? 'POST' : 'GET',
 		headers: { Authorization: `Bearer ${apiKey}`, 'User-Agent': 'cafeWebapp', ...(body && { 'Content-Type': 'application/json' }) },
@@ -197,7 +209,7 @@ http.createServer(async (req, res) => {
 }).listen(PORT, async () => {
 	await load()
 	console.log(`[server] http://localhost:${PORT}`)
-	if (!apiKey || !merchant) return console.log('[sumup] SUMUP_API_KEY / SUMUP_MERCHANT_CODE fehlen -> Poller aus')
+	if (!sumupResponseFile && (!apiKey || !merchant)) return console.log('[sumup] SUMUP_API_KEY / SUMUP_MERCHANT_CODE fehlen -> Poller aus')
 	pollSumup.since = Date.now() - 60 * 1000
 	pollSumup()
 	setInterval(pollSumup, (Number(process.env.SUMUP_POLL_SECONDS) || 5) * 1000)
