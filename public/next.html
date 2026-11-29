@@ -6,12 +6,75 @@
 	<h2>Der nächste Name ist</h2>
 	<div id="name" class="card"></div>
 </div>
+
+<button id="gear" class="gear" title="Einstellungen" aria-label="Einstellungen">
+	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+</button>
+<div id="settings" class="modal" hidden><div id="dialog" class="dialog card"></div></div>
+
 <script src="/app.js"></script>
 <script>
 const box = document.getElementById('name')
 let last = null
+let openIds = [] // aktuell offene Bestellungen (noch nicht fertig)
 
+// ---------- Einstellungen ----------
+// Neue Option = neuer Eintrag in dieser Liste:
+//   title/info  Überschrift und Beschreibung (info darf eine Funktion sein, wird live aktualisiert)
+//   button      Beschriftung des Buttons, danger = rot, disabled() = Button gesperrt
+//   confirm     optional: Text der Sicherheitsabfrage ("Bist du dir sicher?"), bekommt ctx
+//   run(ctx)    die Aktion; ctx = Momentaufnahme beim Klick (z. B. die dann offenen Bestellungen)
+const SETTINGS = [
+	{
+		title: 'Offene Bestellungen löschen',
+		info: () => openIds.length ? `${openIds.length} offen` : 'Keine offenen Bestellungen',
+		button: 'Alle löschen', danger: true,
+		disabled: () => !openIds.length,
+		confirm: ctx => ctx.openIds.length === 1 ? 'Die offene Bestellung wird gelöscht.' : `Alle ${ctx.openIds.length} offenen Bestellungen werden gelöscht.`,
+		run: ctx => api('clear', { ids: ctx.openIds }) // nur diese; später eingegangene bleiben
+	}
+]
+
+const modal = document.getElementById('settings'), dialog = document.getElementById('dialog')
+let view = 'closed' // closed | list | confirm
+
+const btn = (text, cls, onclick) => { const b = el('button', 'btn ' + cls, text); b.onclick = onclick; return b }
+
+function showList() {
+	view = 'list'; modal.hidden = false
+	dialog.replaceChildren(
+		el('h2', '', 'Einstellungen'),
+		...SETTINGS.map(st => {
+			const b = btn(st.button, st.danger ? 'danger' : '', () => click(st))
+			b.disabled = !!st.disabled?.()
+			const info = typeof st.info === 'function' ? st.info() : st.info
+			return el('div', 'setting', el('div', '', el('b', '', st.title), el('p', '', info || '')), b)
+		}),
+		el('div', 'buttons', btn('Schließen', '', close))
+	)
+}
+
+function click(st) {
+	const ctx = { openIds: openIds.slice() }
+	if (!st.confirm) { st.run(ctx); return showList() }
+	view = 'confirm'
+	dialog.replaceChildren(
+		el('h2', '', 'Bist du dir sicher?'),
+		el('p', '', st.confirm(ctx)),
+		el('div', 'buttons', btn('Abbrechen', '', showList), btn('Ja, ' + st.button.toLowerCase(), 'danger', async () => { await st.run(ctx); close() }))
+	)
+}
+
+function close() { view = 'closed'; modal.hidden = true }
+
+document.getElementById('gear').onclick = showList
+modal.onclick = e => { if (e.target === modal) close() } // Klick daneben = schließen
+
+// ---------- Live-Daten ----------
 connect(s => {
+	openIds = s.orders.filter(o => !o.readyAt).map(o => o.id)
+	if (view === 'list') showList() // Infos/gesperrte Buttons aktuell halten
+
 	if (s.nextName === last) return
 	last = s.nextName
 	box.textContent = s.nextName || '…'

@@ -39,28 +39,25 @@ body.display { background: #EADAFF; font-size: clamp(14px, 1.1vw, 28px); }
 .pickup h1 { color: white; font-size: 2.2em; margin-bottom: .6em; }
 
 /* gleich breite Kacheln im Raster, Kacheln einer Reihe sind gleich hoch */
-.pickup .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15em), 1fr)); gap: 1.1em; align-content: start; }
+.pickup .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11em), 1fr)); gap: .8em; align-content: start; }
 .pickup .empty { grid-column: 1 / -1; color: white; text-align: left; font-size: 1.2em; }
 
-.pickup .card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: .5em; padding: .9em 1.1em; min-height: 7em; text-align: left; }
-.pickup .top { display: flex; justify-content: space-between; align-items: baseline; gap: .6em; }
-.pickup .name { margin: 0; font-family: 'Bungee'; font-size: 1.7em; line-height: 1.1; overflow-wrap: anywhere; }
-.pickup .count { flex: none; font-weight: bold; opacity: .6; }
+.pickup .card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: .25em; padding: .7em .8em; text-align: center; }
+.pickup .name { margin: 0; font-family: 'Bungee'; font-size: 1.4em; line-height: 1.1; overflow-wrap: anywhere; }
+.pickup .count { position: absolute; top: .5em; right: .7em; font-size: .85em; font-weight: bold; opacity: .5; }
 
-.pickup ul { display: flex; flex-direction: column; }
-.pickup li { display: flex; align-items: center; gap: .6em; padding: .3em 0; border-top: 1px solid #0001; font-size: 1.05em; line-height: 1.2; }
-.pickup li.done .lbl { opacity: .55; }
+.pickup ul { flex: 1; display: flex; flex-direction: column; justify-content: center; } /* Name bleibt oben, Artikel mittig im restlichen Platz */
+.pickup li { display: flex; align-items: center; justify-content: center; gap: .4em; padding: .1em 0; line-height: 1.2; }
+.pickup li.done .lbl { color: #736C5A8C; } /* nur der Text wird blasser, der Haken bleibt grün */
 .pickup li.more { opacity: .6; font-style: italic; }
-.pickup .dot { flex: none; width: 1.4em; height: 1.4em; border-radius: .4em; background: #FFFBF1; display: flex; align-items: center; justify-content: center; }
-.pickup .dot svg { width: .8em; }
+.pickup li svg { width: .9em; margin-right: .4em; vertical-align: -.05em; }
 .pickup .lbl { min-width: 0; overflow-wrap: anywhere; }
-.pickup .togo svg { width: 1.3em; height: 1.3em; }
 
-/* Abholbereit: heller und größer, unten läuft der Zeitbalken */
-.pickup .ready { cursor: pointer; background: #FFFBF1; padding-bottom: 1.5em; }
-.pickup .ready .name { font-size: 2em; }
-.pickup .ready li { font-size: 1.15em; }
-.pickup .ready::after { content: ''; position: absolute; left: 0; bottom: 0; height: .7em; width: var(--perc, 100%); background: hsl(var(--hue, 100), 80%, 50%); }
+/* Abholbereit: heller und etwas größer, unten läuft der Zeitbalken */
+.pickup .ready { cursor: pointer; background: #FFFBF1; padding-bottom: 1.3em; }
+.pickup .ready .name { font-size: 1.7em; }
+.pickup .ready li { font-size: 1.05em; }
+.pickup .ready::after { content: ''; position: absolute; left: 0; bottom: 0; height: .6em; width: var(--perc, 100%); background: hsl(var(--hue, 100), 80%, 50%); }
 
 /* Nächster Name (3. Screen) */
 .next { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; padding: 40px; }
@@ -68,3 +65,25 @@ body.display { background: #EADAFF; font-size: clamp(14px, 1.1vw, 28px); }
 .next .card { font-family: 'Bungee'; font-size: min(18vw, 14rem); line-height: 1.1; padding: .2em .6em; text-align: center; max-width: 100%; overflow-wrap: anywhere; }
 .next .flip { animation: flip .5s; }
 @keyframes flip { from { transform: scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Verbindungsanzeige */
+[hidden] { display: none !important; }
+.offline { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 10px; text-align: center; font-weight: bold; color: white; background: #e5484d; }
+
+/* Dialoge */
+.btn { font: inherit; font-weight: bold; font-size: 1.2rem; padding: 12px 24px; border: 0; border-radius: 10px; background: #ffe3a5; color: #736C5A; cursor: pointer; }
+.btn.danger { background: #e5484d; color: white; }
+.btn[disabled] { opacity: .35; cursor: default; }
+.modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: #0006; }
+.dialog { padding: 30px 40px; min-width: min(560px, 90%); max-width: 90%; text-align: center; background: #FFF4DA; }
+.dialog h2 { font-size: 2rem; margin-bottom: 10px; }
+.dialog > p { font-size: 1.3rem; margin: 0 0 25px; }
+.dialog .buttons { display: flex; gap: 15px; justify-content: center; margin-top: 20px; }
+
+/* Einstellungen (Zahnrad auf /next) */
+.gear { position: fixed; right: 16px; bottom: 16px; width: 48px; height: 48px; padding: 10px; border: 0; border-radius: 50%; background: transparent; color: white; opacity: .25; cursor: pointer; }
+.gear:hover { opacity: 1; }
+.gear svg { width: 100%; height: 100%; }
+.setting { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 15px 0; text-align: left; border-top: 1px solid #0001; }
+.setting b { font-size: 1.3rem; }
+.setting p { margin: 4px 0 0; font-size: 1rem; opacity: .7; }

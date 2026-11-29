@@ -16,25 +16,43 @@ const TOGO_MODIFIER = /pfand/i // Modifier, der "ToGo" bedeutet (z. B. "Recup-Be
 // Nur Artikel dieser SumUp-Kategorie kommen ins System (Groß-/Kleinschreibung egal)
 const ITEM_CATEGORY = (process.env.ITEM_CATEGORY || 'CafeSystem').trim().toLowerCase()
 
+process.on('unhandledRejection', e => console.log('[error]', e?.message || e))
+
 const NAMES = JSON.parse(readFileSync(path.join(ROOT, 'names.json'), 'utf8'))
 
 // ---------- Zustand ----------
 // order = { id, saleId, name, createdAt, readyAt|null, items: [{ label, togo, done }] }
 let orders = []
 let nextName = null // Name, den die nächste eingehende Bestellung bekommt (wird auf dem /next-Screen angezeigt)
+let lastPoll = 0 // Zeitpunkt des letzten erfolgreichen SumUp-Polls (für Nachholen nach Ausfall)
+let lastSaved = 0
 let seen = [] // bereits verarbeitete SumUp-Sale-IDs (damit nach Abholung nichts neu angelegt wird)
 let saveTimer
+let writeQueue = Promise.resolve()
 
 async function load() {
 	await fs.mkdir(DATA, { recursive: true })
-	try { ({ orders, seen, nextName } = JSON.parse(await fs.readFile(FILE, 'utf8'))) } catch {}
+	try {
+		({ orders, seen, nextName, lastPoll = 0 } = JSON.parse(await fs.readFile(FILE, 'utf8')))
+	} catch (e) {
+		if (e.code !== 'ENOENT') { // Datei vorhanden, aber kaputt: nicht überschreiben, sondern sichern
+			console.log('[load] state.json unlesbar, Kopie unter state.broken.json:', e.message)
+			await fs.copyFile(FILE, path.join(DATA, 'state.broken.json')).catch(() => {})
+		}
+	}
 	if (!nextName || orders.some(o => o.name === nextName)) nextName = freeName()
 }
 function save() {
 	clearTimeout(saveTimer)
 	saveTimer = setTimeout(() => {
 		seen = seen.slice(-500)
-		fs.writeFile(FILE, JSON.stringify({ orders, seen, nextName })).catch(e => console.log('[save]', e.message))
+		lastSaved = Date.now()
+		const data = JSON.stringify({ orders, seen, nextName, lastPoll })
+		// erst in Temp-Datei schreiben, dann umbenennen: state.json ist nie halb geschrieben
+		writeQueue = writeQueue
+			.then(() => fs.writeFile(FILE + '.tmp', data))
+			.then(() => fs.rename(FILE + '.tmp', FILE))
+			.catch(e => console.log('[save]', e.message))
 	}, 200)
 }
 
@@ -67,10 +85,15 @@ function toggle(id, i) {
 	const o = orders.find(o => o.id === id)
 	if (!o?.items[i]) return
 	o.items[i].done = !o.items[i].done
-	const wasReady = !!o.readyAt
 	o.readyAt = o.items.every(it => it.done) ? (o.readyAt || Date.now()) : null
 	save(); broadcast()
-	if (o.readyAt && !wasReady) broadcast('ready', o.name)
+}
+
+// löscht die übergebenen offenen Bestellungen (nur die, die zum Zeitpunkt der Bestätigung angezeigt wurden)
+function clearOpen(ids) {
+	if (!Array.isArray(ids)) return
+	orders = orders.filter(o => o.readyAt || !ids.includes(o.id))
+	save(); broadcast()
 }
 
 function pickup(id) {
@@ -81,11 +104,12 @@ function pickup(id) {
 // ---------- Live-Updates (Server-Sent Events) ----------
 const clients = new Set()
 const view = () => ({ now: Date.now(), maxPickup: MAX_PICKUP, nextName, orders })
-function broadcast(event, data) {
-	const msg = event ? `event: ${event}\ndata: ${data}\n\n` : `data: ${JSON.stringify(view())}\n\n`
+function broadcast() {
+	const msg = `data: ${JSON.stringify(view())}\n\n`
 	for (const res of clients) res.write(msg)
 }
-setInterval(() => { for (const res of clients) res.write(': ping\n\n') }, 25000)
+// Lebenszeichen: die Seiten merken daran, wenn die Verbindung still abgerissen ist
+setInterval(() => { for (const res of clients) res.write('event: ping\ndata: 1\n\n') }, 15000)
 
 // zu lange liegen gelassene Abholungen automatisch entfernen
 setInterval(() => {
@@ -133,6 +157,7 @@ async function sumup(url, body) {
 		method: body ? 'POST' : 'GET',
 		headers: { Authorization: `Bearer ${apiKey}`, 'User-Agent': 'cafeWebapp', ...(body && { 'Content-Type': 'application/json' }) },
 		body: body && JSON.stringify(body),
+		signal: AbortSignal.timeout(10000), // hängender Request blockiert den Poller sonst für immer
 	})
 	if (!res.ok) throw new Error(`${res.status} ${await res.text()}`)
 	return res.json()
@@ -141,10 +166,15 @@ async function sumup(url, body) {
 // Hat die Zeile schon Artikel samt Kategorien? Sonst muss der Verkauf einzeln geladen werden.
 const hasCategories = sale => Array.isArray(sale.items) && sale.items.every(i => i.type === 'FEE' || 'categories' in i)
 
+const failures = new Map() // Verkauf-ID -> Fehlversuche beim Laden/Verarbeiten
+
 async function pollSumup() {
+	if (pollSumup.busy) return // vorheriger Poll läuft noch -> nicht überlappen (sonst doppelte Bestellungen)
+	pollSumup.busy = true
+	const startedAt = Date.now()
 	const since = pollSumup.since
 	try {
-		// Filter serverseitig: nur abgeschlossene Verkäufe der gewünschten Kanäle seit Serverstart
+		// Filter serverseitig: nur abgeschlossene Verkäufe der gewünschten Kanäle seit `since`
 		const found = await sumup(`${SALES_URL()}/search`, {
 			sales_channels: SALES_CHANNELS,
 			sale_statuses: ['CLOSED'],
@@ -154,14 +184,25 @@ async function pollSumup() {
 		const sales = (found.items || []).slice().reverse() // API liefert neueste zuerst -> älteste zuerst abarbeiten
 		for (let sale of sales) {
 			if ((sale.state && sale.state !== 'CLOSED') || seen.includes(sale.id) || skipped.has(sale.id)) continue
-			if (!hasCategories(sale)) sale = await sumup(`${SALES_URL()}/${encodeURIComponent(sale.id)}`)
-			if (process.env.DEBUG_SALES === '1') console.log('[sale]', sale.id, JSON.stringify(sale.items))
-			const labels = saleLabels(sale)
-			if (labels.length) addOrder(labels, sale.id)
-			else { if (skipped.size > 500) skipped.clear(); skipped.add(sale.id) }
+			try { // ein kaputter Verkauf darf die übrigen nicht blockieren
+				if (!hasCategories(sale)) sale = await sumup(`${SALES_URL()}/${encodeURIComponent(sale.id)}`)
+				if (process.env.DEBUG_SALES === '1') console.log('[sale]', sale.id, JSON.stringify(sale.items))
+				const labels = saleLabels(sale)
+				if (labels.length) addOrder(labels, sale.id)
+				else { if (skipped.size > 500) skipped.clear(); skipped.add(sale.id) }
+			} catch (e) {
+				const n = (failures.get(sale.id) || 0) + 1
+				failures.set(sale.id, n)
+				console.log(`[sumup] Verkauf ${sale.id} (Versuch ${n}/5):`, e.message.slice(0, 200))
+				if (n >= 5) { skipped.add(sale.id); console.log('[sumup] Verkauf', sale.id, 'wird übersprungen') }
+			}
 		}
+		lastPoll = startedAt
+		if (Date.now() - lastSaved > 60000) save() // Zeitstempel gelegentlich mitspeichern
 	} catch (e) {
 		console.log('[sumup]', e.message.slice(0, 300))
+	} finally {
+		pollSumup.busy = false
 	}
 }
 
@@ -175,7 +216,7 @@ const readJson = req => new Promise(resolve => {
 	req.on('end', () => { try { resolve(JSON.parse(b || '{}')) } catch { resolve({}) } })
 })
 
-http.createServer(async (req, res) => {
+async function handle(req, res) {
 	const url = new URL(req.url, 'http://x')
 
 	if (url.pathname === '/events') {
@@ -190,6 +231,7 @@ http.createServer(async (req, res) => {
 		const b = await readJson(req)
 		if (url.pathname === '/api/toggle') toggle(b.id, b.i)
 		else if (url.pathname === '/api/pickup') pickup(b.id)
+		else if (url.pathname === '/api/clear') clearOpen(b.ids)
 		else if (url.pathname === '/api/test' && process.env.ENABLE_TEST === '1') addOrder(b.items || ['Testkaffee'])
 		else { res.writeHead(404); return res.end() }
 		res.writeHead(200, { 'Content-Type': 'application/json' })
@@ -206,11 +248,22 @@ http.createServer(async (req, res) => {
 	} catch {
 		res.writeHead(404); res.end('Not found')
 	}
+}
+
+http.createServer((req, res) => {
+	handle(req, res).catch(e => { // z. B. kaputte URL (decodeURIComponent) darf den Server nicht beenden
+		console.log('[http]', req.url?.slice(0, 100), e.message)
+		if (!res.headersSent) res.writeHead(400)
+		res.end()
+	})
 }).listen(PORT, async () => {
 	await load()
 	console.log(`[server] http://localhost:${PORT}`)
 	if (!sumupResponseFile && (!apiKey || !merchant)) return console.log('[sumup] SUMUP_API_KEY / SUMUP_MERCHANT_CODE fehlen -> Poller aus')
-	pollSumup.since = Date.now() - 60 * 1000
+	// Nach einem Ausfall nachholen: ab letztem Poll (plus 5 min Puffer), aber höchstens CATCHUP_MINUTES zurück.
+	// Schon bekannte Verkäufe filtert `seen` heraus.
+	const catchup = (Number(process.env.CATCHUP_MINUTES) || 30) * 60 * 1000
+	pollSumup.since = lastPoll ? Math.max(lastPoll - 5 * 60 * 1000, Date.now() - catchup) : Date.now() - 60 * 1000
 	pollSumup()
 	setInterval(pollSumup, (Number(process.env.SUMUP_POLL_SECONDS) || 5) * 1000)
 })

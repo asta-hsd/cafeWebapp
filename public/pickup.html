@@ -12,19 +12,13 @@ let maxPickup = 180, offset = 0
 
 const MAX_LINES = 5 // mehr Zeilen passen nicht ordentlich in eine Kachel -> "+ n weitere"
 
-// Kachel: Kopf (Name, Fortschritt) + je Artikel eine Zeile (Status, Text, ToGo-Icon)
+// Kachel: Name (zentriert), darunter je Artikel eine Zeile; erledigte Artikel bekommen einen grünen Haken
 function card(o, ready) {
 	const done = o.items.filter(i => i.done).length
 	const rows = o.items.slice(0, MAX_LINES).map(it => {
-		const li = el('li', it.done && !ready ? 'done' : '')
-		if (!ready) {
-			const dot = el('span', 'dot')
-			if (it.done) dot.insertAdjacentHTML('beforeend', CHECK)
-			li.append(dot)
-		}
-		li.append(el('span', 'lbl', it.label))
-		if (it.togo) { const t = el('span', 'togo'); t.insertAdjacentHTML('beforeend', TOGO); li.append(t) }
-		return li
+		const lbl = el('span', 'lbl', it.label)
+		if (it.done && !ready) lbl.insertAdjacentHTML('afterbegin', CHECK) // Haken vor dem Text: bleibt bei Umbruch in der ersten Zeile
+		return el('li', it.done && !ready ? 'done' : '', lbl)
 	})
 	if (o.items.length > MAX_LINES) rows.push(el('li', 'more', `+ ${o.items.length - MAX_LINES} weitere`))
 	const top = el('div', 'top', el('p', 'name', o.name))
@@ -41,7 +35,7 @@ connect(s => {
 	fill(prep, s.orders.filter(o => !o.readyAt).sort((a, b) => a.createdAt - b.createdAt).map(o => card(o, false)), 'Aktuell nichts in Zubereitung')
 	fill(ready, s.orders.filter(o => o.readyAt).sort((a, b) => a.readyAt - b.readyAt).map(o => card(o, true)), 'Noch nichts zur Abholung')
 	tick()
-}, () => new Audio('/sound' + (1 + Math.floor(Math.random() * 2)) + '.mp3').play().catch(() => {}))
+})
 
 // Zeitbalken der Abholung (ändert nur Styles, damit Klicks nicht verloren gehen)
 function tick() {
