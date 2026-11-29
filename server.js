@@ -4,6 +4,7 @@ import http from 'node:http'
 import { promises as fs, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { randomUUID } from 'node:crypto'
+import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url))
@@ -206,6 +207,45 @@ async function pollSumup() {
 	}
 }
 
+// ---------- Abholscreen auf dem Server-PC öffnen (Firefox im Kiosk-Modus) ----------
+const FIREFOX = process.env.FIREFOX_PATH || (process.platform === 'win32' ? 'C:\\Program Files\\Mozilla Firefox\\firefox.exe' : 'firefox')
+const PICKUP_MONITOR = process.env.PICKUP_MONITOR || '1' // Nummer des Monitors für --kiosk-monitor (ausprobieren: 0, 1, 2 ...)
+const PICKUP_PROFILE = path.join(DATA, 'firefox-pickup') // eigenes Profil, damit sich das nicht mit dem normalen Firefox in die Quere kommt
+const PICKUP_PREFS = [ // keine Willkommens-/Standardbrowser-Dialoge, keine Absturz-Wiederherstellung (Firefox wird beim Schließen beendet)
+	['browser.shell.checkDefaultBrowser', false],
+	['browser.sessionstore.resume_from_crash', false],
+	['browser.startup.homepage_override.mstone', 'ignore'],
+	['startup.homepage_welcome_url', ''],
+	['startup.homepage_welcome_url.additional', ''],
+	['browser.aboutwelcome.enabled', false],
+	['datareporting.policy.dataSubmissionPolicyBypassNotification', true],
+	['browser.disableResetPrompt', true],
+].map(([k, v]) => `user_pref(${JSON.stringify(k)}, ${JSON.stringify(v)});`).join('\n')
+
+// beendet alle Firefox-Prozesse, die mit dem Abhol-Profil laufen (der normale Firefox bleibt unberührt)
+function closePickupScreen() {
+	return new Promise(resolve => {
+		const [cmd, args] = process.platform === 'win32'
+			? ['powershell', ['-NoProfile', '-NonInteractive', '-Command',
+				"Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'firefox.exe' -and $_.CommandLine -and $_.CommandLine.Contains($env:PICKUP_PROFILE) } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"]]
+			: ['pkill', ['-f', PICKUP_PROFILE]]
+		const p = spawn(cmd, args, { windowsHide: true, stdio: 'ignore', env: { ...process.env, PICKUP_PROFILE } })
+		p.on('error', e => { console.log('[pickup-screen] Schließen fehlgeschlagen:', e.message); resolve() })
+		p.on('close', () => setTimeout(resolve, 700)) // kurz warten, bis das Profil wieder frei ist
+	})
+}
+
+// startet (bzw. ersetzt) den Abholscreen im Vollbild auf dem gewählten Monitor
+async function openPickupScreen() {
+	await closePickupScreen()
+	await fs.mkdir(PICKUP_PROFILE, { recursive: true })
+	await fs.writeFile(path.join(PICKUP_PROFILE, 'user.js'), PICKUP_PREFS)
+	const p = spawn(FIREFOX, ['--new-instance', '--profile', PICKUP_PROFILE, '--kiosk', '--kiosk-monitor', PICKUP_MONITOR, `http://localhost:${PORT}/pickup`], { stdio: 'ignore', detached: true })
+	p.on('error', e => console.log('[pickup-screen] Firefox konnte nicht gestartet werden:', e.message, '-> FIREFOX_PATH prüfen'))
+	p.unref()
+	console.log('[pickup-screen] geöffnet auf Monitor', PICKUP_MONITOR)
+}
+
 // ---------- HTTP ----------
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mp3': 'audio/mpeg', '.ttf': 'font/ttf', '.ico': 'image/x-icon' }
 const PAGES = { '/': 'index.html', '/bestellungen': 'bestellungen.html', '/pickup': 'pickup.html', '/next': 'next.html' }
@@ -232,6 +272,7 @@ async function handle(req, res) {
 		if (url.pathname === '/api/toggle') toggle(b.id, b.i)
 		else if (url.pathname === '/api/pickup') pickup(b.id)
 		else if (url.pathname === '/api/clear') clearOpen(b.ids)
+		else if (url.pathname === '/api/pickup-screen') (b.open === false ? closePickupScreen() : openPickupScreen()).catch(e => console.log('[pickup-screen]', e.message))
 		else if (url.pathname === '/api/test' && process.env.ENABLE_TEST === '1') addOrder(b.items || ['Testkaffee'])
 		else { res.writeHead(404); return res.end() }
 		res.writeHead(200, { 'Content-Type': 'application/json' })

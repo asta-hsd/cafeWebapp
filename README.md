@@ -11,5 +11,6 @@ npm start
 - `/bestellungen` – offene Bestellungen, Artikel abhaken
 - `/pickup` – 2. Display: links Zubereitung, rechts Abholung (Klick = abgeholt)
 - `/next` – 3. Screen: zeigt den Namen, den die nächste Bestellung bekommt (wechselt, sobald eine Bestellung eingeht). Unten rechts das Zahnrad: Einstellungen (z. B. alle offenen Bestellungen löschen, mit Sicherheitsabfrage)
+- Abholscreen per Knopfdruck: In den Einstellungen (Zahnrad auf `/next`) öffnet „Abholscreen öffnen“ auf dem Server-PC Firefox im Kiosk-Modus (Vollbild) mit `/pickup` auf dem externen Monitor; „Abholscreen schließen“ beendet ihn wieder. Dafür läuft ein eigenes Firefox-Profil in `data/firefox-pickup` (der normale Firefox bleibt unberührt). Optional in `.env`: `FIREFOX_PATH` (Standard unter Windows `C:\Program Files\Mozilla Firefox\firefox.exe`) und `PICKUP_MONITOR` (Nummer des Monitors für `--kiosk-monitor`, Standard `1`; falls der Screen auf dem falschen Monitor landet: `0`, `1`, `2` ausprobieren). Braucht ein aktuelles Firefox, `firefox --help` muss `--kiosk-monitor` auflisten.
 - `names.json` – Liste möglicher Abholnamen (es wird immer ein gerade freier Name vergeben)
 - `ENABLE_TEST=1` -> `curl -X POST localhost:3000/api/test -H 'content-type: application/json' -d '{"items":["Cappuccino","Muffin"]}'`

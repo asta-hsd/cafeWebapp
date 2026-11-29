@@ -32,6 +32,18 @@ const SETTINGS = [
 		disabled: () => !openIds.length,
 		confirm: ctx => ctx.openIds.length === 1 ? 'Die offene Bestellung wird gelöscht.' : `Alle ${ctx.openIds.length} offenen Bestellungen werden gelöscht.`,
 		run: ctx => api('clear', { ids: ctx.openIds }) // nur diese; später eingegangene bleiben
+	},
+	{
+		title: 'Abholscreen öffnen',
+		info: 'Öffnet den Abholscreen im Vollbild auf dem externen Monitor des Server-PCs (ersetzt ein schon offenes Fenster)',
+		button: 'Öffnen',
+		run: () => api('pickup-screen', { open: true })
+	},
+	{
+		title: 'Abholscreen schließen',
+		info: 'Beendet den Abholscreen auf dem Server-PC',
+		button: 'Schließen',
+		run: () => api('pickup-screen', { open: false })
 	}
 ]
 
