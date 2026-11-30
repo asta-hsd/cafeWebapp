@@ -1,13 +1,29 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"> <!-- als Home-Bildschirm-App ohne Browserleisten -->
 <title>Bestellungen</title><link rel="stylesheet" href="/style.css"></head>
 <body><div class="page">
 	<h1>Bestellungen</h1>
 	<div id="root" class="orders"></div>
 </div>
+<button id="fs" class="gear fs" title="Vollbild" aria-label="Vollbild" hidden>
+	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+</button>
 <script src="/app.js"></script>
 <script>
 const root = document.getElementById('root')
+
+// ---------- Vollbild (nur per Tipp möglich, der Browser erlaubt kein automatisches Vollbild) ----------
+const fsBtn = document.getElementById('fs'), page = document.documentElement
+const fsActive = () => document.fullscreenElement || document.webkitFullscreenElement
+const fsEnter = page.requestFullscreen || page.webkitRequestFullscreen
+const fsExit = document.exitFullscreen || document.webkitExitFullscreen
+const installed = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches
+if (fsEnter && !installed) { // iPhone kennt kein Vollbild, als Home-Bildschirm-App ist es schon eins
+	fsBtn.hidden = false
+	fsBtn.onclick = () => fsActive() ? fsExit.call(document) : fsEnter.call(page)
+}
+
 const time = t => new Date(t).toLocaleTimeString('de', { hour: '2-digit', minute: '2-digit' })
 
 connect(s => {

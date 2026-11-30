@@ -83,6 +83,7 @@ body.display { background: #EADAFF; font-size: clamp(14px, 1.1vw, 28px); }
 /* Einstellungen (Zahnrad auf /next) */
 .gear { position: fixed; right: 16px; bottom: 16px; width: 48px; height: 48px; padding: 10px; border: 0; border-radius: 50%; background: transparent; color: white; opacity: .25; cursor: pointer; }
 .gear:hover { opacity: 1; }
+.gear.fs { color: #736C5A; opacity: .35; }
 .gear svg { width: 100%; height: 100%; }
 .setting { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 15px 0; text-align: left; border-top: 1px solid #0001; }
 .setting b { font-size: 1.3rem; }
