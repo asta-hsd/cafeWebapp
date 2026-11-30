@@ -171,6 +171,14 @@ function isWanted(item) {
 	return false
 }
 
+// Warum wird ein Artikel nicht übernommen? (null = wird übernommen)
+function ignoreReason(item) {
+	if (item.type === 'FEE') return 'Gebühr'
+	if (!isInCategory(item)) return `Kategorie "${(item.categories || []).map(c => c.name).join(', ') || 'keine'}" statt "${ITEM_CATEGORY}"`
+	if (allowedNames !== null && !allowedNames.has(normName(item.name))) return 'steht nicht in artikel.json'
+	return null
+}
+
 const saleLabels = sale => (sale.items || [])
 	.filter(isWanted)
 	.flatMap(i => Array(Math.max(1, Math.round(i.quantity || 1))).fill(orderItem(i)))
@@ -228,6 +236,8 @@ async function pollSumup() {
 				if (!hasCategories(sale)) sale = await sumup(`${SALES_URL()}/${encodeURIComponent(sale.id)}`)
 				if (process.env.DEBUG_SALES === '1') console.log('[sale]', sale.id, JSON.stringify(sale.items))
 				const labels = saleLabels(sale)
+				const dropped = (sale.items || []).map(i => [i, ignoreReason(i)]).filter(([, r]) => r)
+				if (dropped.length) console.log(`[ignoriert] Verkauf ${sale.id.slice(0, 8)}: ${dropped.map(([i, r]) => `"${i.name}" (${r})`).join('; ')} -> ${labels.length ? 'Rest wird übernommen' : 'ganzer Verkauf ignoriert'}`)
 				if (labels.length) addOrder(labels, sale.id)
 				else { if (skipped.size > 500) skipped.clear(); skipped.add(sale.id) }
 			} catch (e) {
