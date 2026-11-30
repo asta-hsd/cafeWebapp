@@ -15,7 +15,7 @@ const PORT = Number(process.env.PORT) || 3000
 const MAX_PICKUP = Number(process.env.MAX_PICKUP_TIME) || 180 // Sekunden
 const TOGO_MODIFIER = /pfand/i // Modifier, der "ToGo" bedeutet (z. B. "Recup-Becherpfand"): kein Text im Label, dafür ToGo-Icon
 // Nur Artikel dieser SumUp-Kategorie kommen ins System (Groß-/Kleinschreibung egal)
-const ITEM_CATEGORY = (process.env.ITEM_CATEGORY || 'CafeSystem').trim().toLowerCase()
+const ITEM_CATEGORY = (process.env.ITEM_CATEGORY || 'Freiraum Café').trim().toLowerCase()
 
 process.on('unhandledRejection', e => console.log('[error]', e?.message || e))
 
