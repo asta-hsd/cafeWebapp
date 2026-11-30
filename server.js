@@ -133,8 +133,46 @@ function orderItem(item) {
 // Artikel gehört zur Kategorie ITEM_CATEGORY (sale.items[].categories[].name)
 const isInCategory = item => (item.categories || []).some(c => c.name?.trim().toLowerCase() === ITEM_CATEGORY)
 
+// Zusätzlich dürfen nur Artikel durch, deren Name in ITEMS_FILE steht (JSON-Liste, z. B. ["Cappuccino", "Espresso"]).
+// Die Datei wird bei Änderung automatisch neu eingelesen. Fehlt sie, wird nur nach Kategorie gefiltert.
+const ITEMS_FILE = path.resolve(ROOT, process.env.ITEMS_FILE || 'artikel.json')
+const normName = s => String(s ?? '').trim().toLowerCase()
+let allowedNames = null // null = kein Namensfilter, sonst Set der erlaubten Namen
+let allowedMtime = 0
+const unknownNames = new Set() // Namen, die schon gemeldet wurden (Log nur einmal)
+
+async function loadAllowedNames() {
+	let mtimeMs
+	try {
+		mtimeMs = (await fs.stat(ITEMS_FILE)).mtimeMs
+		if (mtimeMs === allowedMtime) return
+		allowedMtime = mtimeMs
+		const list = JSON.parse(await fs.readFile(ITEMS_FILE, 'utf8'))
+		if (!Array.isArray(list)) throw new Error('erwartet eine Liste von Artikelnamen')
+		allowedNames = new Set(list.map(normName))
+		unknownNames.clear()
+		console.log(`[artikel] ${allowedNames.size} Artikel aus ${path.basename(ITEMS_FILE)} geladen`)
+	} catch (e) {
+		if (e.code === 'ENOENT') {
+			if (allowedNames !== null || !loadAllowedNames.warned) console.log(`[artikel] ${ITEMS_FILE} nicht gefunden -> nur Kategorie-Filter`)
+			allowedNames = null; allowedMtime = 0; loadAllowedNames.warned = true
+			return
+		}
+		// Datei kaputt: alte Liste behalten; gab es noch keine, lieber nichts durchlassen als alles
+		if (allowedNames === null) allowedNames = new Set()
+		console.log(`[artikel] ${path.basename(ITEMS_FILE)} fehlerhaft, bisherige Liste bleibt aktiv:`, e.message)
+	}
+}
+
+function isWanted(item) {
+	if (item.type === 'FEE' || !isInCategory(item)) return false
+	if (allowedNames === null || allowedNames.has(normName(item.name))) return true
+	if (!unknownNames.has(item.name)) { unknownNames.add(item.name); console.log(`[artikel] "${item.name}" hat die Kategorie, steht aber nicht in ${path.basename(ITEMS_FILE)} -> ignoriert`) }
+	return false
+}
+
 const saleLabels = sale => (sale.items || [])
-	.filter(i => i.type !== 'FEE' && isInCategory(i))
+	.filter(isWanted)
 	.flatMap(i => Array(Math.max(1, Math.round(i.quantity || 1))).fill(orderItem(i)))
 
 // Nur Verkäufe aus diesen Verkaufskanälen abfragen (Standard: nur die Kasse/POS), Komma-getrennt
@@ -175,6 +213,7 @@ async function pollSumup() {
 	const startedAt = Date.now()
 	const since = pollSumup.since
 	try {
+		await loadAllowedNames()
 		// Filter serverseitig: nur abgeschlossene Verkäufe der gewünschten Kanäle seit `since`
 		const found = await sumup(`${SALES_URL()}/search`, {
 			sales_channels: SALES_CHANNELS,
