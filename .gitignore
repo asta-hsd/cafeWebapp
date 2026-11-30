@@ -19,11 +19,13 @@ logs
 .fleet
 .idea
 
+
 # Local env files
 .env
 .env.*
 !.env.example
 test.json
+*.bat
 
 # Bestelldaten
 data
