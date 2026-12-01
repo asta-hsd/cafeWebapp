@@ -17,6 +17,9 @@
 const box = document.getElementById('name')
 let last = null
 let openIds = [] // aktuell offene Bestellungen (noch nicht fertig)
+let pickup = { time: 180, min: 30, max: 1800 } // Abholzeit in Sekunden (kommt vom Server)
+const PICKUP_STEP = 30
+const fmtTime = sec => sec < 60 ? `${sec} s` : `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')} min`
 
 // ---------- Einstellungen ----------
 // Neue Option = neuer Eintrag in dieser Liste:
@@ -24,7 +27,24 @@ let openIds = [] // aktuell offene Bestellungen (noch nicht fertig)
 //   button      Beschriftung des Buttons, danger = rot, disabled() = Button gesperrt
 //   confirm     optional: Text der Sicherheitsabfrage ("Bist du dir sicher?"), bekommt ctx
 //   run(ctx)    die Aktion; ctx = Momentaufnahme beim Klick (z. B. die dann offenen Bestellungen)
+//   control()   statt button/run: eigenes Bedienelement (z. B. −/+ für einen Wert)
 const SETTINGS = [
+	{
+		title: 'Abholzeit',
+		info: 'So lange bleibt eine fertige Bestellung rechts auf dem Abholscreen stehen. Gilt sofort, auch für schon fertige Bestellungen.',
+		control: () => {
+			const set = t => { // sofort anzeigen, Server bestätigt per Live-Update
+				pickup.time = Math.min(pickup.max, Math.max(pickup.min, t))
+				api('pickup-time', { seconds: pickup.time })
+				showList()
+			}
+			const minus = btn('−', 'step', () => set(pickup.time - PICKUP_STEP))
+			const plus = btn('+', 'step', () => set(pickup.time + PICKUP_STEP))
+			minus.disabled = pickup.time <= pickup.min
+			plus.disabled = pickup.time >= pickup.max
+			return el('div', 'stepper', minus, el('span', 'value', fmtTime(pickup.time)), plus)
+		}
+	},
 	{
 		title: 'Offene Bestellungen löschen',
 		info: () => openIds.length ? `${openIds.length} offen` : 'Keine offenen Bestellungen',
@@ -57,8 +77,12 @@ function showList() {
 	dialog.replaceChildren(
 		el('h2', '', 'Einstellungen'),
 		...SETTINGS.map(st => {
-			const b = btn(st.button, st.danger ? 'danger' : '', () => click(st))
-			b.disabled = !!st.disabled?.()
+			let b
+			if (st.control) b = st.control()
+			else {
+				b = btn(st.button, st.danger ? 'danger' : '', () => click(st))
+				b.disabled = !!st.disabled?.()
+			}
 			const info = typeof st.info === 'function' ? st.info() : st.info
 			return el('div', 'setting', el('div', '', el('b', '', st.title), el('p', '', info || '')), b)
 		}),
@@ -85,6 +109,7 @@ modal.onclick = e => { if (e.target === modal) close() } // Klick daneben = schl
 // ---------- Live-Daten ----------
 connect(s => {
 	openIds = s.orders.filter(o => !o.readyAt).map(o => o.id)
+	pickup = { time: s.maxPickup, min: s.pickupMin ?? pickup.min, max: s.pickupMax ?? pickup.max }
 	if (view === 'list') showList() // Infos/gesperrte Buttons aktuell halten
 
 	if (s.nextName === last) return

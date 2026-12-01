@@ -12,7 +12,8 @@ const PUBLIC = path.join(ROOT, 'public')
 const DATA = path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data'))
 const FILE = path.join(DATA, 'state.json')
 const PORT = Number(process.env.PORT) || 3000
-const MAX_PICKUP = Number(process.env.MAX_PICKUP_TIME) || 180 // Sekunden
+const MAX_PICKUP = Number(process.env.MAX_PICKUP_TIME) || 180 // Sekunden, Startwert (in den Einstellungen auf /next änderbar)
+const PICKUP_MIN = 30, PICKUP_MAX = 30 * 60 // erlaubter Bereich der Abholzeit in Sekunden
 const TOGO_MODIFIER = /pfand/i // Modifier, der "ToGo" bedeutet (z. B. "Recup-Becherpfand"): kein Text im Label, dafür ToGo-Icon
 // Nur Artikel dieser SumUp-Kategorie kommen ins System (Groß-/Kleinschreibung egal)
 const ITEM_CATEGORY = (process.env.ITEM_CATEGORY || 'Freiraum Café').trim().toLowerCase()
@@ -24,6 +25,7 @@ const NAMES = JSON.parse(readFileSync(path.join(ROOT, 'names.json'), 'utf8'))
 // ---------- Zustand ----------
 // order = { id, saleId, name, createdAt, readyAt|null, items: [{ label, togo, done }] }
 let orders = []
+let maxPickup = MAX_PICKUP // wie lange eine fertige Bestellung rechts auf dem Abholscreen steht (Sekunden)
 let nextName = null // Name, den die nächste eingehende Bestellung bekommt (wird auf dem /next-Screen angezeigt)
 let lastPoll = 0 // Zeitpunkt des letzten erfolgreichen SumUp-Polls (für Nachholen nach Ausfall)
 let lastSaved = 0
@@ -34,7 +36,7 @@ let writeQueue = Promise.resolve()
 async function load() {
 	await fs.mkdir(DATA, { recursive: true })
 	try {
-		({ orders, seen, nextName, lastPoll = 0 } = JSON.parse(await fs.readFile(FILE, 'utf8')))
+		({ orders, seen, nextName, lastPoll = 0, maxPickup = MAX_PICKUP } = JSON.parse(await fs.readFile(FILE, 'utf8')))
 	} catch (e) {
 		if (e.code !== 'ENOENT') { // Datei vorhanden, aber kaputt: nicht überschreiben, sondern sichern
 			console.log('[load] state.json unlesbar, Kopie unter state.broken.json:', e.message)
@@ -48,7 +50,7 @@ function save() {
 	saveTimer = setTimeout(() => {
 		seen = seen.slice(-500)
 		lastSaved = Date.now()
-		const data = JSON.stringify({ orders, seen, nextName, lastPoll })
+		const data = JSON.stringify({ orders, seen, nextName, lastPoll, maxPickup })
 		// erst in Temp-Datei schreiben, dann umbenennen: state.json ist nie halb geschrieben
 		writeQueue = writeQueue
 			.then(() => fs.writeFile(FILE + '.tmp', data))
@@ -97,6 +99,15 @@ function clearOpen(ids) {
 	save(); broadcast()
 }
 
+// Abholzeit ändern (gilt sofort, auch für schon fertige Bestellungen)
+function setPickupTime(seconds) {
+	const s = Math.round(Number(seconds))
+	if (!Number.isFinite(s)) return
+	maxPickup = Math.min(PICKUP_MAX, Math.max(PICKUP_MIN, s))
+	save(); broadcast()
+	console.log('[settings] Abholzeit:', maxPickup, 's')
+}
+
 function pickup(id) {
 	orders = orders.filter(o => o.id !== id)
 	save(); broadcast()
@@ -104,7 +115,7 @@ function pickup(id) {
 
 // ---------- Live-Updates (Server-Sent Events) ----------
 const clients = new Set()
-const view = () => ({ now: Date.now(), maxPickup: MAX_PICKUP, nextName, orders })
+const view = () => ({ now: Date.now(), maxPickup, pickupMin: PICKUP_MIN, pickupMax: PICKUP_MAX, nextName, orders })
 function broadcast() {
 	const msg = `data: ${JSON.stringify(view())}\n\n`
 	for (const res of clients) res.write(msg)
@@ -114,7 +125,7 @@ setInterval(() => { for (const res of clients) res.write('event: ping\ndata: 1\n
 
 // zu lange liegen gelassene Abholungen automatisch entfernen
 setInterval(() => {
-	const stale = orders.filter(o => o.readyAt && Date.now() - o.readyAt > MAX_PICKUP * 1000)
+	const stale = orders.filter(o => o.readyAt && Date.now() - o.readyAt > maxPickup * 1000)
 	if (stale.length) { orders = orders.filter(o => !stale.includes(o)); save(); broadcast() }
 }, 5000)
 
@@ -321,6 +332,7 @@ async function handle(req, res) {
 		if (url.pathname === '/api/toggle') toggle(b.id, b.i)
 		else if (url.pathname === '/api/pickup') pickup(b.id)
 		else if (url.pathname === '/api/clear') clearOpen(b.ids)
+		else if (url.pathname === '/api/pickup-time') setPickupTime(b.seconds)
 		else if (url.pathname === '/api/pickup-screen') (b.open === false ? closePickupScreen() : openPickupScreen()).catch(e => console.log('[pickup-screen]', e.message))
 		else if (url.pathname === '/api/test' && process.env.ENABLE_TEST === '1') addOrder(b.items || ['Testkaffee'])
 		else { res.writeHead(404); return res.end() }

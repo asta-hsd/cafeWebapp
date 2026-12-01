@@ -89,3 +89,6 @@ body.display { background: #EADAFF; font-size: clamp(14px, 1.1vw, 28px); }
 .setting { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 15px 0; text-align: left; border-top: 1px solid #0001; }
 .setting b { font-size: 1.3rem; }
 .setting p { margin: 4px 0 0; font-size: 1rem; opacity: .7; }
+.stepper { flex: none; display: flex; align-items: center; gap: 10px; }
+.stepper .step { width: 52px; padding: 12px 0; font-size: 1.5rem; line-height: 1; }
+.stepper .value { min-width: 6.5em; text-align: center; font-weight: bold; font-size: 1.3rem; }
